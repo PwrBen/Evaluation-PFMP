@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){var s=localStorage.getItem("pfmp-theme");var p=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(s==="dark"||(s!=="light"&&p)){document.documentElement.setAttribute("data-theme","dark");}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation PFMP – Bac Pro Métiers de la Sécurité</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  /* ══ CHARTE PAPIER & ENCRE ══ */
+  :root {
+    --bg:         #faf8f4;
+    --surface:    #ffffff;
+    --surface2:   #f3f1ec;
+    --surface3:   #e8e4de;
+    --accent:     #1a1a1a;
+    --accent2:    #333333;
+    --accent-soft: rgba(26,26,26,0.06);
+    --border:     rgba(0,0,0,0.12);
+    --border-med: rgba(0,0,0,0.20);
+    --text:       #1a1a1a;
+    --text-muted: #6e6b66;
+    --red:        #8a3020;
+    --orange:     #8a5a20;
+    --green:      #2e6e3a;
+    --green2:     #1a4a22;
+    --white:      #fff;
+    --font-title: 'Bebas Neue', sans-serif;
+    --font-cond:  'Barlow Condensed', sans-serif;
+    --font-body:  'Barlow', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: #1a1a1a;
+    border-bottom: 3px solid #1a1a1a;
+    padding: 28px 40px 22px;
+    display: flex; align-items: center; gap: 28px;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg, transparent, transparent 80px,
+      rgba(255,255,255,0.03) 80px, rgba(255,255,255,0.03) 81px
+    );
+    pointer-events: none;
+  }
+  .logo-badge {
+    width: 60px; height: 60px; flex-shrink: 0;
+    background: #fff;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-title); font-size: 20px; color: #1a1a1a;
+    letter-spacing: 1px;
+  }
+  .header-text h1 {
+    font-family: var(--font-title);
+    font-size: 30px; letter-spacing: 4px;
+    color: #fff; line-height: 1;
+  }
+  .header-text p {
+    font-family: var(--font-cond);
+    font-size: 12px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.5); text-transform: uppercase; margin-top: 5px;
+  }
+  .header-badge {
+    margin-left: auto;
+    font-family: var(--font-cond);
+    font-size: 11px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 12px;
+    text-transform: uppercase;
+  }
+
+  /* ── MAIN ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: var(--font-title);
+    font-size: 15px; letter-spacing: 4px;
+    color: var(--text-muted); text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 0.5px;
+    background: var(--border-med);
+  }
+
+  /* ── IDENTITY CARD ── */
+  .identity-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border-med);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px 28px;
+  }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-group.full { grid-column: 1/-1; }
+  .field-group label {
+    font-family: var(--font-cond);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--text-muted); text-transform: uppercase;
+  }
+  .field-group input {
+    background: var(--surface2);
+    border: 0.5px solid var(--border-med);
+    color: var(--text); font-family: var(--font-body);
+    font-size: 15px; padding: 9px 12px;
+    outline: none; transition: border 0.2s;
+    border-radius: 0;
+  }
+  .field-group input:focus { border-color: var(--accent); border-width: 1px; }
+  .field-group input::placeholder { color: #b0ada8; }
+
+  /* ── FONCTION BLOCK ── */
+  .fonction-block {
+    margin-bottom: 32px;
+    background: var(--surface);
+    border: 0.5px solid var(--border-med);
+    overflow: hidden;
+  }
+  .fonction-header {
+    background: var(--accent);
+    padding: 13px 20px;
+    font-family: var(--font-title);
+    font-size: 16px; letter-spacing: 3px;
+    color: #fff; text-transform: uppercase;
+  }
+  .fonction-body { padding: 0; }
+
+  /* ── ACTIVITE ── */
+  .activite-block { border-bottom: 0.5px solid var(--border); }
+  .activite-block:last-of-type { border-bottom: none; }
+  .activite-header {
+    background: var(--surface2);
+    padding: 9px 20px;
+    font-family: var(--font-cond);
+    font-size: 12px; letter-spacing: 1.5px;
+    color: var(--text-muted); text-transform: uppercase;
+    border-left: 3px solid var(--surface3);
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--surface2); }
+  thead th {
+    font-family: var(--font-cond);
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--text-muted); text-transform: uppercase;
+    padding: 8px 12px; text-align: center;
+    border-bottom: 0.5px solid var(--border-med);
+  }
+  thead th:first-child { text-align: left; }
+  tbody tr { border-bottom: 0.5px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(odd)  { background: #fff; }
+  tbody tr:nth-child(even) { background: var(--surface2); }
+  tbody tr:hover { background: #f0ede8; }
+  td { padding: 10px 12px; font-size: 13px; vertical-align: middle; }
+  .td-tache {
+    width: 36%; font-family: var(--font-cond);
+    font-size: 13px; font-weight: 600;
+    color: var(--text);
+    border-right: 0.5px solid var(--border);
+  }
+  .td-critere {
+    width: 35%; color: var(--text-muted);
+    font-size: 12px; border-right: 0.5px solid var(--border);
+    font-style: italic;
+  }
+  .td-note { width: 29%; }
+
+  /* ── RADIO SCALE ── */
+  .radio-scale {
+    display: flex; gap: 4px; justify-content: center; align-items: center;
+  }
+  .radio-scale label {
+    display: flex; flex-direction: column; align-items: center;
+    cursor: pointer; gap: 2px;
+  }
+  .radio-scale input[type=radio] { display: none; }
+  .radio-btn {
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-cond); font-size: 14px; font-weight: 700;
+    border: 1px solid transparent; transition: all 0.15s;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .radio-btn-mm { background: #f5e8e5; color: #8a3020; }
+  .radio-btn-mp { background: #f5ede0; color: #8a5a20; }
+  .radio-btn-p  { background: #e8f0e8; color: #2e6e3a; }
+  .radio-btn-pp { background: #e0ece0; color: #1a4a22; }
+  .radio-btn-na { background: var(--surface3); color: var(--text-muted); width: 32px; height: 32px; font-size: 10px; clip-path: none; border-radius: 2px; }
+  input[type=radio]:checked + .radio-btn-mm { background: #8a3020; color: #fff; transform: scale(1.15); }
+  input[type=radio]:checked + .radio-btn-mp { background: #8a5a20; color: #fff; transform: scale(1.15); }
+  input[type=radio]:checked + .radio-btn-p  { background: #2e6e3a; color: #fff; transform: scale(1.15); }
+  input[type=radio]:checked + .radio-btn-pp { background: #1a4a22; color: #fff; transform: scale(1.15); }
+  input[type=radio]:checked + .radio-btn-na { background: #6e6b66; color: #fff; }
+  .radio-scale label:hover .radio-btn { filter: brightness(0.92); }
+  .radio-lbl {
+    font-family: var(--font-cond);
+    font-size: 9px; color: var(--text-muted); letter-spacing: 1px;
+  }
+
+  /* ── COMMENTAIRE BLOC ── */
+  .comment-row {
+    padding: 14px 20px;
+    background: var(--surface2);
+    border-top: 0.5px solid var(--border);
+  }
+  .comment-row label {
+    font-family: var(--font-cond);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--text-muted); display: block; margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .comment-row textarea {
+    width: 100%; background: #fff;
+    border: 0.5px solid var(--border-med); color: var(--text);
+    font-family: var(--font-body); font-size: 13px;
+    padding: 10px 12px; resize: vertical; min-height: 70px; outline: none;
+    transition: border 0.2s;
+  }
+  .comment-row textarea:focus { border-color: var(--accent); border-width: 1px; }
+
+  /* ── NOTE PANEL ── */
+  .note-panel {
+    background: var(--surface);
+    border: 0.5px solid var(--border-med);
+    border-top: 3px solid var(--accent);
+    padding: 28px 32px;
+    margin-top: 28px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px; align-items: start;
+  }
+  .note-box {
+    background: var(--surface2);
+    border: 0.5px solid var(--border-med);
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .note-box .note-label {
+    font-family: var(--font-cond);
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px;
+  }
+  .note-box .note-value {
+    font-family: var(--font-title);
+    font-size: 52px; color: var(--accent); line-height: 1;
+  }
+  .note-box .note-sub {
+    font-size: 12px; color: var(--text-muted); margin-top: 4px;
+  }
+  .note-tuteur-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .note-tuteur-wrap label {
+    font-family: var(--font-cond); font-size: 10px;
+    letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase;
+  }
+  .note-tuteur-wrap input {
+    background: #fff;
+    border: 1px solid var(--border-med);
+    color: var(--accent); font-family: var(--font-title);
+    font-size: 36px; text-align: center; padding: 10px;
+    outline: none; width: 100%;
+  }
+  .note-tuteur-wrap input::-webkit-outer-spin-button,
+  .note-tuteur-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .mention-box {
+    font-family: var(--font-cond);
+    font-size: 18px; letter-spacing: 2px;
+    padding: 12px 0; text-align: center;
+  }
+
+  /* ── LÉGENDE ── */
+  .legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin: 14px 0 6px;
+    font-family: var(--font-cond); font-size: 12px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot {
+    width: 11px; height: 11px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    font-family: var(--font-cond);
+    font-size: 14px; letter-spacing: 2px;
+    text-transform: uppercase; padding: 13px 28px;
+    cursor: pointer; border: none; outline: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: filter 0.15s, transform 0.1s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-mail { background: #1a1a1a; color: #fff; padding: 16px 48px !important; font-size: 16px !important; letter-spacing: 3px !important; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 0.5px solid var(--border-med);
+    padding: 16px 20px;
+  }
+  .progress-label {
+    font-family: var(--font-cond);
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--text-muted); margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .progress-bar-outer {
+    height: 5px; background: var(--surface3); position: relative;
+  }
+  .progress-bar-inner {
+    height: 100%; background: var(--accent);
+    transition: width 0.4s; width: 0%;
+  }
+  .progress-pct {
+    font-family: var(--font-title); font-size: 26px;
+    color: var(--accent); margin-top: 6px;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--accent);
+    color: #fff; font-family: var(--font-cond);
+    font-size: 13px; letter-spacing: 1px;
+    padding: 13px 20px; z-index: 9999;
+    display: none; max-width: 340px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    header { padding: 16px; }
+    .header-text h1 { font-size: 20px; }
+    .note-panel { grid-template-columns: 1fr; }
+    .identity-card { grid-template-columns: 1fr; }
+    .td-critere { display: none; }
+    .td-tache { width: 55%; }
+    .td-note { width: 45%; }
+    .radio-btn { width: 30px; height: 30px; font-size: 12px; }
+  }
+
+  /* ── NOTE PAR FONCTION ── */
+  .comment-note-row {
+    padding: 14px 20px 18px;
+    background: var(--surface2);
+    border-top: 0.5px solid var(--border);
+  }
+  .comment-note-row label {
+    font-family: var(--font-cond);
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--text-muted); display: block; margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .comment-note-row textarea {
+    width: 100%; background: #fff;
+    border: 0.5px solid var(--border-med); color: var(--text);
+    font-family: var(--font-body); font-size: 13px;
+    padding: 10px 12px; resize: vertical; min-height: 70px; outline: none;
+    transition: border 0.2s; margin-bottom: 12px;
+  }
+  .comment-note-row textarea:focus { border-color: var(--accent); border-width: 1px; }
+  .note-fonction-wrap {
+    display: flex; align-items: center; gap: 14px; margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--surface3);
+    border-left: 3px solid var(--accent);
+  }
+  .note-fonction-auto {
+    font-family: var(--font-cond); font-size: 13px;
+    color: var(--text-muted); display: flex; align-items: center; gap: 6px;
+  }
+  .note-auto-val {
+    font-family: var(--font-title); font-size: 26px; color: var(--accent);
+    background: #fff; padding: 2px 12px;
+    border: 1px solid var(--border-med); margin: 0 4px;
+  }
+
+  /* ── BARRE FLOTTANTE STICKY ── */
+  #sticky-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: #1a1a1a;
+    border-bottom: 2px solid #333;
+    display: flex; align-items: center; gap: 0;
+    height: 48px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+  }
+  #sticky-bar.visible { transform: translateY(0); }
+  .sticky-section {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 18px; height: 100%;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .sticky-section:last-child { border-right: none; }
+  .sticky-label {
+    font-family: var(--font-cond);
+    font-size: 10px; letter-spacing: 2px;
+    color: rgba(255,255,255,0.5); text-transform: uppercase; white-space: nowrap;
+  }
+  .sticky-pct {
+    font-family: var(--font-title);
+    font-size: 22px; color: #fff; line-height: 1;
+  }
+  .sticky-bar-track {
+    width: 120px; height: 4px;
+    background: rgba(255,255,255,0.15); border-radius: 2px; overflow: hidden;
+  }
+  .sticky-bar-fill {
+    height: 100%; background: #fff;
+    transition: width 0.4s; width: 0%;
+  }
+  .sticky-note {
+    font-family: var(--font-title);
+    font-size: 26px; color: #fff; line-height: 1;
+  }
+  .sticky-mention {
+    font-family: var(--font-cond);
+    font-size: 13px; font-weight: 600; letter-spacing: 1px;
+  }
+  #sticky-bar .sticky-section:nth-child(3) { flex: 1; }
+  .sticky-logo {
+    font-family: var(--font-title);
+    font-size: 13px; letter-spacing: 3px;
+    color: rgba(255,255,255,0.35); padding: 0 16px;
+    white-space: nowrap;
+  }
+
+  /* ── ENCART COMPILATION APPRÉCIATIONS ── */
+  .appre-block {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 0.5px solid var(--border-med);
+    border-top: 3px solid var(--accent);
+    overflow: hidden;
+  }
+  .appre-header {
+    background: var(--accent);
+    padding: 13px 20px;
+    font-family: var(--font-title);
+    font-size: 16px; letter-spacing: 3px;
+    color: #fff; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .appre-header svg { opacity: 0.6; flex-shrink: 0; }
+  .appre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .appre-item {
+    padding: 18px 22px;
+    border-right: 0.5px solid var(--border-med);
+    border-bottom: 0.5px solid var(--border-med);
+    background: #fff;
+    position: relative;
+  }
+  .appre-item:nth-child(even) { border-right: none; background: var(--surface2); }
+  .appre-item:nth-child(3), .appre-item:nth-child(4) { border-bottom: none; }
+  .appre-item-label {
+    font-family: var(--font-cond);
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--text-muted); text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .appre-note-badge {
+    font-family: var(--font-title);
+    font-size: 16px; color: var(--accent);
+    background: var(--surface3);
+    border: 0.5px solid var(--border-med);
+    padding: 1px 8px; margin-left: auto;
+  }
+  .appre-text {
+    font-family: var(--font-body);
+    font-size: 13px; color: var(--text);
+    line-height: 1.65;
+    min-height: 40px;
+    white-space: pre-wrap;
+  }
+  .appre-text.empty { color: #b0ada8; font-style: italic; }
+  @media (max-width: 700px) {
+    .appre-grid { grid-template-columns: 1fr; }
+    .appre-item:nth-child(even) { border-right: none; }
+    .appre-item:nth-child(3) { border-bottom: 0.5px solid var(--border-med); }
+  }
+
+  /* ── MODALE CONFIRMATION N/E ── */
+  #modal-ne {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(26,26,26,0.55);
+    backdrop-filter: blur(3px);
+    align-items: center; justify-content: center;
+  }
+  #modal-ne.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border: 0.5px solid var(--border-med);
+    border-top: 3px solid var(--accent);
+    max-width: 520px; width: 92%;
+    padding: 32px 32px 28px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+    animation: modalIn 0.2s ease;
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform: translateY(-14px) scale(0.98); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+  }
+  .modal-icon {
+    width: 46px; height: 46px;
+    background: #fdf4f0;
+    border: 1px solid #e8c8be;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 20px;
+  }
+  .modal-title {
+    font-family: var(--font-title);
+    font-size: 22px; letter-spacing: 2px;
+    color: var(--text); margin-bottom: 10px;
+  }
+  .modal-body {
+    font-family: var(--font-body);
+    font-size: 14px; color: var(--text-muted);
+    line-height: 1.65; margin-bottom: 8px;
+  }
+  .modal-count {
+    font-family: var(--font-cond);
+    font-size: 13px; letter-spacing: 1px;
+    color: #8a5a20;
+    background: #fdf6ee;
+    border: 0.5px solid #e8d0b0;
+    padding: 8px 14px; margin: 12px 0 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .modal-count strong { color: #8a3020; font-size: 20px; }
+  .modal-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .modal-btn {
+    font-family: var(--font-cond);
+    font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; padding: 11px 20px;
+    cursor: pointer; border: none; outline: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: filter 0.15s, transform 0.1s;
+    flex: 1;
+  }
+  .modal-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .modal-btn-auto   { background: #1a1a1a; color: #fff; }
+  .modal-btn-send   { background: var(--surface3); color: var(--text); border: 0.5px solid var(--border-med); }
+  .modal-btn-cancel { background: var(--surface2); color: var(--text-muted); border: 0.5px solid var(--border); flex: 0; padding: 11px 16px; }
+
+
+  /* ══ THÈME SOMBRE [data-theme="dark"] ══ */
+  [data-theme="dark"] {
+    --bg:         #0d1424;
+    --surface:    #162032;
+    --surface2:   #1e2d44;
+    --surface3:   #243550;
+    --accent:     #2563eb;
+    --accent2:    #60a5fa;
+    --accent-soft: rgba(37,99,235,0.18);
+    --border:     rgba(96,165,250,0.28);
+    --border-med: rgba(96,165,250,0.35);
+    --text:       #f1f5ff;
+    --text-muted: #a8b8d8;
+    --red:        #f87171;
+    --orange:     #fb923c;
+    --green:      #4ade80;
+    --green2:     #22c55e;
+  }
+
+  /* ── Éléments dark hardcodés ── */
+  [data-theme="dark"] body { background: #0d1424; }
+
+  [data-theme="dark"] header {
+    background: linear-gradient(135deg, #071029 0%, #0e1c3a 60%, #0b162b 100%);
+    border-bottom: 2px solid #2563eb;
+  }
+  [data-theme="dark"] header::before {
+    background: repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(30,91,220,0.04) 60px, rgba(30,91,220,0.04) 61px),
+                repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(30,91,220,0.04) 60px, rgba(30,91,220,0.04) 61px);
+  }
+  [data-theme="dark"] .logo-badge { background: #2563eb; color: #fff; }
+  [data-theme="dark"] .header-text p { color: #60a5fa; }
+  [data-theme="dark"] .header-badge { color: #93c5fd; border-color: rgba(96,165,250,0.5); }
+  [data-theme="dark"] .section-title { color: #93c5fd; }
+  [data-theme="dark"] .section-title::after { background: linear-gradient(90deg, rgba(96,165,250,0.28), transparent); }
+  [data-theme="dark"] .identity-card { border-left-color: #2563eb; }
+  [data-theme="dark"] .field-group label { color: #60a5fa; }
+  [data-theme="dark"] .field-group input { background: #1e2d44; border-color: rgba(96,165,250,0.4); color: #f1f5ff; }
+  [data-theme="dark"] .field-group input::placeholder { color: #7a8fae; }
+  [data-theme="dark"] .field-group input:focus { border-color: #60a5fa; }
+
+  [data-theme="dark"] .fonction-header {
+    background: linear-gradient(90deg, #2563eb, #1446ab);
+  }
+  [data-theme="dark"] .activite-header {
+    background: #1e3050; color: #93c5fd;
+    border-left-color: #60a5fa;
+  }
+  [data-theme="dark"] thead tr { background: #2a3f64; }
+  [data-theme="dark"] thead th { color: #d0e4ff; }
+  [data-theme="dark"] tbody tr:nth-child(odd)  { background: #162032; }
+  [data-theme="dark"] tbody tr:nth-child(even) { background: #1e2d44; }
+  [data-theme="dark"] tbody tr:hover { background: rgba(96,165,250,0.08); }
+  [data-theme="dark"] .td-tache { color: #f1f5ff; }
+  [data-theme="dark"] .td-critere { color: #c8d8f0; }
+
+  [data-theme="dark"] .radio-btn-mm { background: #3d1f1f; color: #f87171; }
+  [data-theme="dark"] .radio-btn-mp { background: #3a2616; color: #fb923c; }
+  [data-theme="dark"] .radio-btn-p  { background: #1a3520; color: #4ade80; }
+  [data-theme="dark"] .radio-btn-pp { background: #1a3520; color: #86efac; }
+  [data-theme="dark"] .radio-btn-na { background: #2e3f5a; color: #a8b8d8; }
+  [data-theme="dark"] input[type=radio]:checked + .radio-btn-mm { background: #f87171; color: #0d1424; }
+  [data-theme="dark"] input[type=radio]:checked + .radio-btn-mp { background: #fb923c; color: #0d1424; }
+  [data-theme="dark"] input[type=radio]:checked + .radio-btn-p  { background: #4ade80; color: #0d1424; }
+  [data-theme="dark"] input[type=radio]:checked + .radio-btn-pp { background: #86efac; color: #0d1424; }
+  [data-theme="dark"] input[type=radio]:checked + .radio-btn-na { background: #a8b8d8; color: #0d1424; }
+
+  [data-theme="dark"] .comment-note-row { background: rgba(37,99,235,0.06); }
+  [data-theme="dark"] .comment-note-row label { color: #60a5fa; }
+  [data-theme="dark"] .comment-note-row textarea { background: #1e2d44; border-color: rgba(96,165,250,0.4); color: #f1f5ff; }
+  [data-theme="dark"] .comment-note-row textarea:focus { border-color: #60a5fa; }
+  [data-theme="dark"] .note-fonction-wrap { background: #243550; border-left-color: #2563eb; }
+  [data-theme="dark"] .note-auto-val { background: #243550; border-color: #3b82f6; color: #93c5fd; }
+
+  [data-theme="dark"] .note-panel { border-top-color: #2563eb; }
+  [data-theme="dark"] .note-box .note-value { color: #60a5fa; }
+  [data-theme="dark"] .note-box .note-label { color: #a8b8d8; }
+  [data-theme="dark"] .note-box .note-sub   { color: #a8b8d8; }
+  [data-theme="dark"] .note-tuteur-wrap label { color: #60a5fa; }
+  [data-theme="dark"] .note-tuteur-wrap input { background: #243550; border-color: #2563eb; color: #60a5fa; }
+
+  [data-theme="dark"] .progress-bar-inner { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+  [data-theme="dark"] .progress-pct { color: #60a5fa; }
+  [data-theme="dark"] #toast { background: #162032; border-left-color: #2563eb; color: #f1f5ff; }
+
+  [data-theme="dark"] #sticky-bar {
+    background: linear-gradient(90deg, #071029 0%, #0e1c3a 70%, #071029 100%);
+    border-bottom-color: #2563eb;
+  }
+  [data-theme="dark"] .sticky-section { border-right-color: rgba(37,99,235,0.3); }
+  [data-theme="dark"] .sticky-label { color: #a8b8d8; }
+  [data-theme="dark"] .sticky-pct   { color: #60a5fa; }
+  [data-theme="dark"] .sticky-note  { color: #60a5fa; }
+  [data-theme="dark"] .sticky-bar-track { background: #243550; }
+  [data-theme="dark"] .sticky-bar-fill  { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+  [data-theme="dark"] .sticky-logo { color: rgba(255,255,255,0.4); }
+
+  [data-theme="dark"] .appre-block { border-top-color: #60a5fa; }
+  [data-theme="dark"] .appre-header { background: linear-gradient(90deg, #162040, #1a2d50); }
+  [data-theme="dark"] .appre-item { background: #162032; border-color: rgba(96,165,250,0.28); }
+  [data-theme="dark"] .appre-item:nth-child(even) { background: #1e2d44; }
+  [data-theme="dark"] .appre-item-label { color: #60a5fa; }
+  [data-theme="dark"] .appre-note-badge { background: #243550; border-color: rgba(96,165,250,0.28); color: #60a5fa; }
+  [data-theme="dark"] .appre-text { color: #e8f0ff; }
+  [data-theme="dark"] .appre-text.empty { color: #7a8fae; }
+
+  [data-theme="dark"] .modal-box { background: #162032; border-color: rgba(96,165,250,0.35); border-top-color: #60a5fa; box-shadow: 0 24px 64px rgba(0,0,0,0.7); }
+  [data-theme="dark"] .modal-icon { background: rgba(251,146,60,0.15); border-color: rgba(251,146,60,0.4); }
+  [data-theme="dark"] .modal-title { color: #f1f5ff; }
+  [data-theme="dark"] .modal-body { color: #a8b8d8; }
+  [data-theme="dark"] .modal-count { background: rgba(251,146,60,0.1); border-color: rgba(251,146,60,0.25); color: #fb923c; }
+  [data-theme="dark"] .modal-count strong { color: #fed7aa; }
+  [data-theme="dark"] .modal-btn-auto   { background: #2563eb; color: #fff; }
+  [data-theme="dark"] .modal-btn-send   { background: #243550; color: #a8b8d8; border-color: rgba(96,165,250,0.25); }
+  [data-theme="dark"] .modal-btn-cancel { background: #1e2d44; color: #a8b8d8; border-color: rgba(96,165,250,0.2); }
+
+  /* ── Toggle button ── */
+  #theme-toggle-wrap {
+    position: fixed;
+    bottom: 24px; left: 24px;
+    z-index: 3001;
+    display: flex; align-items: center; gap: 10px;
+  }
+  #theme-toggle {
+    flex-shrink: 0;
+    width: 52px; height: 28px;
+    background: #e8e4de;
+    border: 1px solid rgba(0,0,0,0.18);
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex; align-items: center;
+    padding: 3px;
+    transition: background 0.3s, border-color 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  #theme-toggle::after {
+    content: '';
+    display: block;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), background 0.3s;
+    transform: translateX(0);
+  }
+  [data-theme="dark"] #theme-toggle {
+    background: #2563eb;
+    border-color: #3b82f6;
+  }
+  [data-theme="dark"] #theme-toggle::after {
+    transform: translateX(24px);
+    background: #f1f5ff;
+  }
+  .toggle-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #6e6b66;
+    background: rgba(255,255,255,0.92);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 0.5px solid rgba(0,0,0,0.12);
+    pointer-events: none;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  [data-theme="dark"] .toggle-label {
+    color: #a8b8d8;
+    background: rgba(14,28,58,0.92);
+    border-color: rgba(96,165,250,0.25);
+  }
+
+</style>
+</head>
+<body>
+
+<div id="sticky-bar">
+  <div class="sticky-logo">ARAGO SÉCURITÉ</div>
+  <div class="sticky-section">
+    <span class="sticky-label">Progression</span>
+    <div class="sticky-bar-track"><div class="sticky-bar-fill" id="stickyBar"></div></div>
+    <span class="sticky-pct"><span id="stickyPct">0</span>%</span>
+  </div>
+  <div class="sticky-section">
+    <span class="sticky-label">Note proposée</span>
+    <span class="sticky-note" id="stickyNote">—</span>
+    <span class="sticky-label">/ 20</span>
+  </div>
+  <div class="sticky-section">
+    <span class="sticky-label">Mention</span>
+    <span class="sticky-mention" id="stickyMention" style="color:rgba(255,255,255,0.4)">—</span>
+  </div>
+</div>
+
+<header>
+  <div class="logo-badge">APS</div>
+  <div class="header-text">
+    <h1>ÉVALUATION PFMP</h1>
+    <p>Bac Pro Métiers de la Sécurité &nbsp;·&nbsp; Lycée François Arago &nbsp;·&nbsp; Arago Sécurité</p>
+  </div>
+  <div class="header-badge">TFP APS / Bac Pro</div>
+</header>
+
+<main>
+
+  <!-- IDENTITÉ -->
+  <div class="section-title">Identification</div>
+  <div class="identity-card">
+    <div class="field-group">
+      <label>Nom de l'élève évalué</label>
+      <input type="text" id="nom_eleve" placeholder="Nom et prénom de l'élève" />
+    </div>
+    <div class="field-group">
+      <label>Entreprise / Service de sécurité · sûreté</label>
+      <input type="text" id="nom_entreprise" placeholder="Nom de l'entreprise ou du service" />
+    </div>
+    <div class="field-group">
+      <label>Nom du tuteur évaluateur</label>
+      <input type="text" id="nom_tuteur" placeholder="Nom et prénom du tuteur" />
+    </div>
+    <div class="field-group">
+      <label>Numéro de téléphone du tuteur</label>
+      <input type="tel" id="tel_tuteur" placeholder="06 XX XX XX XX" />
+    </div>
+  </div>
+
+  <!-- LÉGENDE -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#8a3020"></div>
+      <span style="color:#8a3020">- - &nbsp;<strong>Débutant</strong> &nbsp;<em style="color:var(--text-muted)">(4 pts)</em></span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#8a5a20"></div>
+      <span style="color:#8a5a20">- + &nbsp;<strong>Fonctionnel</strong> &nbsp;<em style="color:var(--text-muted)">(8 pts)</em></span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#2e6e3a"></div>
+      <span style="color:#2e6e3a">+ &nbsp;&nbsp;<strong>Maîtrise</strong> &nbsp;<em style="color:var(--text-muted)">(15 pts)</em></span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#1a4a22"></div>
+      <span style="color:#1a4a22">++ &nbsp;<strong>Expert</strong> &nbsp;<em style="color:var(--text-muted)">(20 pts)</em></span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#b0ada8; clip-path:none; border-radius:2px;"></div>
+      <span style="color:var(--text-muted)">N/E &nbsp;<strong>Non Évalué</strong> &nbsp;<em style="color:#8aaad0">(non comptabilisé)</em></span>
+    </div>
+  </div>
+
+  <!-- PROGRESSION -->
+  <div class="progress-wrap" style="margin-top:20px;">
+    <div class="progress-label">Progression de l'évaluation</div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+    <div class="progress-pct"><span id="progressPct">0</span>%</div>
+  </div>
+
+  <!-- ========== FONCTION 1 ========== -->
+  <div class="fonction-block" id="bloc-f1">
+    <div class="fonction-header">Fonction 1 — La Sécurité dans les Espaces Publics ou Privés</div>
+    <div class="fonction-body">
+
+      <!-- A1.1 -->
+      <div class="activite-block">
+        <div class="activite-header">A1.1 · Contribuer à la sécurisation d'une manifestation à caractère sportif, social, festif, culturel</div>
+        <table>
+          <thead><tr>
+            <th>Tâche</th><th>Critères d'évaluation</th>
+            <th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th>
+          </tr></thead>
+          <tbody id="tbody-a11">
+            <tr>
+              <td class="td-tache">A1.1 C1 · Recueillir et transmettre les informations</td>
+              <td class="td-critere">Le recueil et la transmission des informations sont effectués de manière opportune et précise</td>
+              <td class="td-note" colspan="5">
+                <div class="radio-scale">
+                  <label><input type="radio" name="c_a11_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+                  <label><input type="radio" name="c_a11_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+                  <label><input type="radio" name="c_a11_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+                  <label><input type="radio" name="c_a11_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+                  <label><input type="radio" name="c_a11_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="td-tache">A1.1 C2 · Procéder aux contrôles, filtrage et palpation</td>
+              <td class="td-critere">Les contrôles, filtrages et palpations sont réalisés conformément aux techniques requises. La réglementation en vigueur est respectée</td>
+              <td class="td-note" colspan="5">
+                <div class="radio-scale">
+                  <label><input type="radio" name="c_a11_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+                  <label><input type="radio" name="c_a11_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+                  <label><input type="radio" name="c_a11_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+                  <label><input type="radio" name="c_a11_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+                  <label><input type="radio" name="c_a11_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- A1.2 -->
+      <div class="activite-block">
+        <div class="activite-header">A1.2 · Intervenir lors d'une situation d'infraction</div>
+        <table><thead><tr>
+          <th>Tâche</th><th>Critères d'évaluation</th>
+          <th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th>
+        </tr></thead><tbody>
+          <tr>
+            <td class="td-tache">A1.2 C1 · Qualifier et classifier une infraction</td>
+            <td class="td-critere">L'intervention effectuée en sécurité est adaptée au contexte et à la nature de l'infraction</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a12_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a12_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a12_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a12_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a12_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.2 C2 · Identifier le rôle des différents acteurs</td>
+            <td class="td-critere">L'intervention effectuée en sécurité est adaptée au contexte et à la nature de l'infraction</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a12_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a12_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a12_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a12_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a12_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.2 C3 · Mettre en œuvre les procédures requises en fonction de la nature de la situation</td>
+            <td class="td-critere">Les moyens sont mis en œuvre pour permettre d'identifier les acteurs et leur rôle respectif</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a12_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a12_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a12_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a12_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a12_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.2 C4 · Mettre en œuvre les gestes techniques professionnels d'intervention</td>
+            <td class="td-critere">Les gestes sont sûrs et adaptés. Le comportement en intervention est adapté à la situation</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a12_c4" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a12_c4" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a12_c4" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a12_c4" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a12_c4" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <!-- A1.3 -->
+      <div class="activite-block">
+        <div class="activite-header">A1.3 · Participer au maintien du bon ordre, de la salubrité, de la tranquillité sur la voie publique ou dans un espace privé</div>
+        <table><thead><tr>
+          <th>Tâche</th><th>Critères d'évaluation</th>
+          <th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th>
+        </tr></thead><tbody>
+          <tr>
+            <td class="td-tache">A1.3 C1 · Mettre en œuvre les techniques individuelles et/ou collectives d'évacuation</td>
+            <td class="td-critere">Les techniques individuelles et/ou collectives d'évacuation sont respectées</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a13_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a13_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a13_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a13_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a13_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.3 C2 · Identifier les incidents ou atteintes à la tranquillité publique et donner l'alerte</td>
+            <td class="td-critere">L'alerte donnée est opportune, judicieuse et précise</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a13_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a13_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a13_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a13_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a13_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.3 C3 · Prévenir les services ou personnes compétents et habilités</td>
+            <td class="td-critere">Les comportements sont adaptés à la situation</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a13_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a13_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a13_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a13_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a13_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.3 C4 · Identifier et mettre en œuvre les actions adaptées à la sauvegarde et à la protection du site</td>
+            <td class="td-critere">La tranquillité, la sécurité et la salubrité publiques sont assurées</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a13_c4" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a13_c4" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a13_c4" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a13_c4" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a13_c4" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <!-- A1.4 -->
+      <div class="activite-block">
+        <div class="activite-header">A1.4 · Intervenir en sécurité routière</div>
+        <table><thead><tr>
+          <th>Tâche</th><th>Critères d'évaluation</th>
+          <th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th>
+        </tr></thead><tbody>
+          <tr>
+            <td class="td-tache">A1.4 C1 · Identifier les infractions au code de la route</td>
+            <td class="td-critere">Les infractions au code de la route sont correctement identifiées</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a14_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a14_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a14_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a14_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a14_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.4 C2 · Appliquer les techniques permettant de gérer la circulation ou les barrages routiers</td>
+            <td class="td-critere">Le risque lié au non-respect de la sécurité routière est contenu</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a14_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a14_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a14_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a14_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a14_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A1.4 C3 · Assurer la protection des lieux</td>
+            <td class="td-critere">Le lieu de l'accident est protégé</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a14_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a14_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a14_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a14_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a14_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <!-- Commentaire F1 -->
+      <div class="comment-note-row">
+        <label>💬 Commentaire du tuteur — Fonction 1</label>
+        <textarea id="comment_f1" placeholder="Observations, points forts, axes d'amélioration…"></textarea>
+        <div class="note-fonction-wrap">
+          <div class="note-fonction-auto">Note automatique Fonction 1 : <span id="noteAuto_f1" class="note-auto-val">—</span> / 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FONCTION 2 ========== -->
+  <div class="fonction-block" id="bloc-f2">
+    <div class="fonction-header">Fonction 2 — La Sécurité Incendie</div>
+    <div class="fonction-body">
+
+      <!-- A2.1 -->
+      <div class="activite-block">
+        <div class="activite-header">A2.1 · Respecter et faire respecter les consignes de sécurité</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr>
+            <td class="td-tache">A2.1 C1 · Se repérer dans les lieux</td>
+            <td class="td-critere">Les particularités du site sont identifiées. Les plans d'interventions sont connus. Les installations techniques sont localisées</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a21_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a21_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a21_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a21_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a21_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+          <tr>
+            <td class="td-tache">A2.1 C2 · Vérifier l'application des consignes de sécurité</td>
+            <td class="td-critere">Les consignes de sécurité sont respectées</td>
+            <td class="td-note" colspan="5"><div class="radio-scale">
+              <label><input type="radio" name="c_a21_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label>
+              <label><input type="radio" name="c_a21_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label>
+              <label><input type="radio" name="c_a21_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label>
+              <label><input type="radio" name="c_a21_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label>
+              <label><input type="radio" name="c_a21_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label>
+            </div></td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <!-- A2.2 -->
+      <div class="activite-block">
+        <div class="activite-header">A2.2 · Alerter</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A2.2 C1 · Interpréter l'alarme</td><td class="td-critere">La nature de l'alarme est correctement interprétée</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a22_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a22_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a22_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a22_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a22_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.2 C2 · Effectuer ou faire effectuer la levée de doute</td><td class="td-critere">La levée de doute est effectuée</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a22_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a22_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a22_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a22_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a22_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.2 C3 · Alerter</td><td class="td-critere">L'alerte est donnée avec pertinence</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a22_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a22_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a22_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a22_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a22_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.2 C4 · Sécuriser le site</td><td class="td-critere">Les mesures de sécurité sont prises avec efficacité</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a22_c4" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a22_c4" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a22_c4" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a22_c4" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a22_c4" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.2 C5 · Guider les services de secours (mesures de sécurité)</td><td class="td-critere">Les mesures de sécurité sont prises avec efficacité</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a22_c5" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a22_c5" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a22_c5" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a22_c5" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a22_c5" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.2 C6 · Guider les services de secours (accueil et orientation)</td><td class="td-critere">Les services de secours sont accueillis, renseignés et orientés</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a22_c6" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a22_c6" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a22_c6" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a22_c6" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a22_c6" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <!-- A2.3 -->
+      <div class="activite-block">
+        <div class="activite-header">A2.3 · Éteindre un feu</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A2.3 C1 · Intervenir sur un début d'incendie</td><td class="td-critere">Les moyens à engager sont identifiés conformément aux techniques professionnelles</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a23_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a23_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a23_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a23_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a23_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.3 C2 · Utiliser les moyens d'extinction adaptés du site</td><td class="td-critere">Les moyens à engager sont identifiés conformément aux techniques professionnelles</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a23_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a23_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a23_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a23_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a23_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.3 C3 · Réaliser des sauvetages</td><td class="td-critere">Le contexte de l'intervention est pris en compte. L'intégration dans la chaîne de secours est réussie</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a23_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a23_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a23_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a23_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a23_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.3 C4 · Réaliser des mises en sécurité</td><td class="td-critere">Les règles relatives à sa propre sécurité sont respectées</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a23_c4" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a23_c4" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a23_c4" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a23_c4" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a23_c4" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.3 C5 · Mettre en œuvre les gestes techniques avec les équipements et matériels appropriés</td><td class="td-critere">Les gestes sont réalisés conformément aux techniques professionnelles. Les règles relatives à la sécurité individuelle et collective sont respectées</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a23_c5" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a23_c5" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a23_c5" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a23_c5" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a23_c5" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A2.3 C6 · Maintenir la capacité opérationnelle des matériels et équipements</td><td class="td-critere">Les véhicules, les équipements et les matériels sont remis en état et sont opérationnels</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a23_c6" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a23_c6" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a23_c6" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a23_c6" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a23_c6" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <!-- A2.4 -->
+      <div class="activite-block">
+        <div class="activite-header">A2.4 · Rédiger des écrits professionnels et rendre compte oralement</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A2.4 C3 · Rendre compte oralement à sa hiérarchie</td><td class="td-critere">Les informations recueillies et transmises sont pertinentes et indispensables</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a24_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a24_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a24_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a24_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a24_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="comment-note-row">
+        <label>💬 Commentaire du tuteur — Fonction 2</label>
+        <textarea id="comment_f2" placeholder="Observations, points forts, axes d'amélioration…"></textarea>
+        <div class="note-fonction-wrap">
+          <div class="note-fonction-auto">Note automatique Fonction 2 : <span id="noteAuto_f2" class="note-auto-val">—</span> / 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FONCTION 3 ========== -->
+  <div class="fonction-block" id="bloc-f3">
+    <div class="fonction-header">Fonction 3 — Le Secours à Personne</div>
+    <div class="fonction-body">
+
+      <!-- A3.1 -->
+      <div class="activite-block">
+        <div class="activite-header">A3.1 · Assurer les missions de secours et d'assistance aux victimes, seul ou en équipe</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A3.1 C1 · Assurer la sécurité du sauveteur, de la victime et des tiers</td><td class="td-critere">La victime est prise en charge efficacement dans des délais raisonnables</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a31_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a31_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a31_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a31_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a31_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A3.1 C2 · Alerter les services de secours compétents</td><td class="td-critere">La victime est prise en charge efficacement dans des délais raisonnables</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a31_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a31_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a31_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a31_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a31_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A3.1 C3 · Assister et porter secours aux victimes</td><td class="td-critere">Les règles d'hygiène sont respectées. Les protocoles d'intervention sont appliqués. Les automatismes opérationnels sont mis en œuvre. Les risques sont clairement identifiés</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a31_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a31_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a31_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a31_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a31_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A3.1 C4 · Garder la maîtrise de soi</td><td class="td-critere">Le comportement face à l'événement est maîtrisé</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a31_c4" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a31_c4" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a31_c4" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a31_c4" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a31_c4" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A3.1 C5 · Renseigner les secours organisés</td><td class="td-critere">Les services de secours sont accueillis, renseignés et orientés en rendant compte des actions réalisées</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a31_c5" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a31_c5" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a31_c5" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a31_c5" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a31_c5" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <!-- A3.2 -->
+      <div class="activite-block">
+        <div class="activite-header">A3.2 · Maintenir la capacité opérationnelle des matériels</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A3.2 C1 · Assurer la remise en conformité des matériels</td><td class="td-critere">Les matériels sont remis en état de fonctionnement et réapprovisionnés. Les déchets sont triés et évacués en respectant les règles</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a32_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a32_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a32_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a32_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a32_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A3.2 C2 · Respecter les protocoles de nettoyage</td><td class="td-critere">Les protocoles de nettoyage du véhicule de secours sont respectés. Les règles d'asepsie sont respectées</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a32_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a32_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a32_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a32_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a32_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="comment-note-row">
+        <label>💬 Commentaire du tuteur — Fonction 3</label>
+        <textarea id="comment_f3" placeholder="Observations, points forts, axes d'amélioration…"></textarea>
+        <div class="note-fonction-wrap">
+          <div class="note-fonction-auto">Note automatique Fonction 3 : <span id="noteAuto_f3" class="note-auto-val">—</span> / 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FONCTION 4 ========== -->
+  <div class="fonction-block" id="bloc-f4">
+    <div class="fonction-header">Fonction 4 — La Prévention et la Protection des Personnes, des Biens et de l'Environnement</div>
+    <div class="fonction-body">
+
+      <!-- A4.1 -->
+      <div class="activite-block">
+        <div class="activite-header">A4.1 · Assurer la surveillance des lieux et des accès dans des sites (ERP, IGH, ITGH, industriels, autres)</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A4.1 C1 · Assurer la surveillance des lieux et des accès</td><td class="td-critere">Les réglementations spécifiques sont respectées. Les conditions d'accès sont respectées. Les informations sont correctement interprétées. L'utilisation des SSI et/ou détection d'intrusion est maîtrisée</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a41_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a41_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a41_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a41_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a41_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.1 C2 · Analyser les images issues de la vidéo protection et prendre les mesures adaptées</td><td class="td-critere">Les outils de vidéo protection sont utilisés à bon escient et dans les règles de déontologie</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a41_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a41_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a41_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a41_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a41_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.1 C3 · Manager une équipe</td><td class="td-critere">La transmission des connaissances est correctement effectuée. La gestion de l'équipe est assurée. Le poste de sécurité est opérationnel</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a41_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a41_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a41_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a41_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a41_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.1 C4 · Transmettre des connaissances professionnelles à son équipe</td><td class="td-critere">Les règles de transmission radio sont connues et maîtrisées</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a41_c4" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a41_c4" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a41_c4" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a41_c4" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a41_c4" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.1 C5 · Organiser le fonctionnement d'un poste de sécurité</td><td class="td-critere">Les rondes de surveillance sont accomplies avec rigueur. La levée de doute est effectuée</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a41_c5" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a41_c5" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a41_c5" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a41_c5" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a41_c5" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.1 C6 · Rendre compte</td><td class="td-critere">Les situations génératrices de risque font l'objet d'une communication auprès de la hiérarchie. Les informations sont correctement restituées</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a41_c6" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a41_c6" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a41_c6" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a41_c6" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a41_c6" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <!-- A4.2 -->
+      <div class="activite-block">
+        <div class="activite-header">A4.2 · Protéger l'intégrité physique des personnes</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A4.2 C1 · Prendre les mesures pour protéger son intégrité physique et celle des autres</td><td class="td-critere">Les mesures prises sont adaptées. Les actes délictueux sont identifiés. Le champ d'intervention est circonscrit. L'intervention est opportune et efficace</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a42_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a42_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a42_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a42_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a42_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.2 C2 · Gérer son comportement en situation de tension</td><td class="td-critere">Le comportement est adapté aux situations rencontrées</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a42_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a42_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a42_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a42_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a42_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <!-- A4.3 -->
+      <div class="activite-block">
+        <div class="activite-header">A4.3 · Constater et identifier les atteintes aux biens / à l'environnement, les situations à risque</div>
+        <table><thead><tr><th>Tâche</th><th>Critères d'évaluation</th><th>- -</th><th>- +</th><th>+</th><th>++</th><th>N/E</th></tr></thead><tbody>
+          <tr><td class="td-tache">A4.3 C1 · Alerter les services compétents</td><td class="td-critere">Les autorités compétentes sont informées de manière précise</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a43_c1" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a43_c1" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a43_c1" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a43_c1" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a43_c1" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.3 C2 · Appliquer les protocoles adaptés à la situation</td><td class="td-critere">Les plans de préventions sont connus. Les actions conduites sont conformes aux différents protocoles</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a43_c2" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a43_c2" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a43_c2" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a43_c2" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a43_c2" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+          <tr><td class="td-tache">A4.3 C3 · Mettre en œuvre les mesures conservatoires</td><td class="td-critere">Les traces et les indices sont préservés</td><td class="td-note" colspan="5"><div class="radio-scale"><label><input type="radio" name="c_a43_c3" value="0" onchange="calcNote()"><span class="radio-btn radio-btn-mm">- -</span></label><label><input type="radio" name="c_a43_c3" value="1" onchange="calcNote()"><span class="radio-btn radio-btn-mp">- +</span></label><label><input type="radio" name="c_a43_c3" value="2" onchange="calcNote()"><span class="radio-btn radio-btn-p">+</span></label><label><input type="radio" name="c_a43_c3" value="3" onchange="calcNote()"><span class="radio-btn radio-btn-pp">++</span></label><label><input type="radio" name="c_a43_c3" value="na" onchange="calcNote()"><span class="radio-btn radio-btn-na">N/E</span></label></div></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="comment-note-row">
+        <label>💬 Commentaire du tuteur — Fonction 4</label>
+        <textarea id="comment_f4" placeholder="Observations, points forts, axes d'amélioration…"></textarea>
+        <div class="note-fonction-wrap">
+          <div class="note-fonction-auto">Note automatique Fonction 4 : <span id="noteAuto_f4" class="note-auto-val">—</span> / 20</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ENCART APPRÉCIATIONS ========== -->
+  <div class="appre-block">
+    <div class="appre-header">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Compilation des appréciations du tuteur
+    </div>
+    <div class="appre-grid">
+      <div class="appre-item">
+        <div class="appre-item-label">
+          Fonction 1 — Sécurité espaces publics/privés
+          <span class="appre-note-badge" id="appBadge_f1">—</span>
+        </div>
+        <div class="appre-text" id="appText_f1">Aucun commentaire saisi.</div>
+      </div>
+      <div class="appre-item">
+        <div class="appre-item-label">
+          Fonction 2 — Sécurité incendie
+          <span class="appre-note-badge" id="appBadge_f2">—</span>
+        </div>
+        <div class="appre-text" id="appText_f2">Aucun commentaire saisi.</div>
+      </div>
+      <div class="appre-item">
+        <div class="appre-item-label">
+          Fonction 3 — Secours à personne
+          <span class="appre-note-badge" id="appBadge_f3">—</span>
+        </div>
+        <div class="appre-text" id="appText_f3">Aucun commentaire saisi.</div>
+      </div>
+      <div class="appre-item">
+        <div class="appre-item-label">
+          Fonction 4 — Prévention &amp; protection
+          <span class="appre-note-badge" id="appBadge_f4">—</span>
+        </div>
+        <div class="appre-text" id="appText_f4">Aucun commentaire saisi.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NOTE PANEL ========== -->
+  <div class="section-title" style="margin-top:8px;">Synthèse de l'évaluation</div>
+  <div class="note-panel">
+    <div class="note-box">
+      <div class="note-label">Note proposée par le tableau</div>
+      <div class="note-value" id="noteCalc">—</div>
+      <div class="note-sub">sur 20 · <span id="nbEval">0</span> critère(s) évalué(s)</div>
+    </div>
+    <div class="note-box">
+      <div class="note-label">Mention correspondante</div>
+      <div class="mention-box" id="mentionCalc" style="color:var(--text-muted)">—</div>
+      <div class="note-sub" id="mentionDetail">Évaluez les critères pour obtenir la proposition</div>
+    </div>
+    <div>
+      <div class="note-tuteur-wrap">
+        <label>Note attribuée par le tuteur (/ 20)</label>
+        <input type="number" id="noteTuteur" min="0" max="20" step="0.5" placeholder="—" oninput="updateMentionTuteur()" />
+        <div style="font-family:var(--font-cond);font-size:12px;color:var(--text-muted);margin-top:6px;">
+          Le tuteur peut modifier la note proposée selon son appréciation globale
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOUTONS -->
+  <div class="btn-row">
+    <button class="btn btn-mail" onclick="envoyerMail()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+      Envoyer le compte rendu par mail
+    </button>
+  </div>
+
+
+<!-- ── MODALE N/E ── -->
+
+<div id="theme-toggle-wrap">
+  <div id="theme-toggle" onclick="toggleTheme()" role="switch" aria-checked="false" aria-label="Basculer mode sombre/clair" title="Mode sombre / Mode clair"></div>
+  <span class="toggle-label" id="toggle-label">Mode clair</span>
+</div>
+
+<div id="modal-ne" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <div class="modal-title" id="modal-title">Évaluation incomplète</div>
+    <div class="modal-body">
+      Certaines compétences n'ont pas encore été positionnées. Vous pouvez les compléter manuellement, ou les positionner automatiquement sur <strong style="color:#6e6b66">N/E — Non Évalué</strong> avant d'envoyer le compte rendu.
+    </div>
+    <div class="modal-count">
+      <strong id="modal-ne-count">0</strong>
+      <span>compétence(s) sans évaluation</span>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn modal-btn-auto" onclick="completerNE()">
+        ✦ Compléter en N/E et envoyer
+      </button>
+      <button class="modal-btn modal-btn-send" onclick="envoyerDirectement()">
+        Envoyer sans compléter
+      </button>
+      <button class="modal-btn modal-btn-cancel" onclick="fermerModal()">
+        Annuler
+      </button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// BARÈME & LABELS
+// ═══════════════════════════════════════════
+// Valeurs radio : "0"=Débutant(4pts), "1"=Fonctionnel(8pts),
+//                "2"=Maîtrise(15pts), "3"=Expert(20pts), "na"=Non évalué
+var POINTS = {"0":4, "1":8, "2":15, "3":20};
+var SCALE_LABELS = {
+  "0":  {short:"- -", long:"Debutant",     pts:4,  col:[229,62,62]},
+  "1":  {short:"- +", long:"Fonctionnel",  pts:8,  col:[221,107,32]},
+  "2":  {short:"+",   long:"Maitrise",     pts:15, col:[56,161,105]},
+  "3":  {short:"++",  long:"Expert",       pts:20, col:[72,187,120]},
+  "na": {short:"N/E", long:"Non evalue",   pts:null, col:[140,140,160]}
+};
+
+// ═══════════════════════════════════════════
+// DONNÉES STRUCTURÉES
+// ═══════════════════════════════════════════
+var STRUCTURE = [
+  { id:"f1", label:"Fonction 1 \u2014 La S\u00e9curit\u00e9 dans les Espaces Publics ou Priv\u00e9s",
+    activites:[
+      { label:"A1.1 \u00b7 Contribuer \u00e0 la s\u00e9curisation d'une manifestation \u00e0 caract\u00e8re sportif, social, festif, culturel",
+        criteres:[
+          {name:"c_a11_c1", tache:"A1.1 C1 \u00b7 Recueillir et transmettre les informations", critere:"Le recueil et la transmission des informations sont effectu\u00e9s de mani\u00e8re opportune et pr\u00e9cise"},
+          {name:"c_a11_c2", tache:"A1.1 C2 \u00b7 Proc\u00e9der aux contr\u00f4les, filtrage et palpation", critere:"Les contr\u00f4les, filtrages et palpations sont r\u00e9alis\u00e9s conform\u00e9ment aux techniques requises. La r\u00e9glementation en vigueur est respect\u00e9e"}
+        ]
+      },
+      { label:"A1.2 \u00b7 Intervenir lors d'une situation d'infraction",
+        criteres:[
+          {name:"c_a12_c1", tache:"A1.2 C1 \u00b7 Qualifier et classifier une infraction", critere:"L'intervention effectu\u00e9e en s\u00e9curit\u00e9 est adapt\u00e9e au contexte et \u00e0 la nature de l'infraction"},
+          {name:"c_a12_c2", tache:"A1.2 C2 \u00b7 Identifier le r\u00f4le des diff\u00e9rents acteurs", critere:"L'intervention effectu\u00e9e en s\u00e9curit\u00e9 est adapt\u00e9e au contexte et \u00e0 la nature de l'infraction"},
+          {name:"c_a12_c3", tache:"A1.2 C3 \u00b7 Mettre en oeuvre les proc\u00e9dures requises en fonction de la nature de la situation", critere:"Les moyens sont mis en oeuvre pour permettre d'identifier les acteurs et leur r\u00f4le respectif"},
+          {name:"c_a12_c4", tache:"A1.2 C4 \u00b7 Mettre en oeuvre les gestes techniques professionnels d'intervention", critere:"Les gestes sont s\u00fbrs et adapt\u00e9s. Le comportement en intervention est adapt\u00e9 \u00e0 la situation"}
+        ]
+      },
+      { label:"A1.3 \u00b7 Participer au maintien du bon ordre, de la salubrit\u00e9, de la tranquillit\u00e9 sur la voie publique ou dans un espace priv\u00e9",
+        criteres:[
+          {name:"c_a13_c1", tache:"A1.3 C1 \u00b7 Mettre en oeuvre les techniques individuelles et/ou collectives d'\u00e9vacuation", critere:"Les techniques individuelles et/ou collectives d'\u00e9vacuation sont respect\u00e9es"},
+          {name:"c_a13_c2", tache:"A1.3 C2 \u00b7 Identifier les incidents ou atteintes \u00e0 la tranquillit\u00e9 publique et donner l'alerte", critere:"L'alerte donn\u00e9e est opportune, judicieuse et pr\u00e9cise"},
+          {name:"c_a13_c3", tache:"A1.3 C3 \u00b7 Pr\u00e9venir les services ou personnes comp\u00e9tents et habilit\u00e9s", critere:"Les comportements sont adapt\u00e9s \u00e0 la situation"},
+          {name:"c_a13_c4", tache:"A1.3 C4 \u00b7 Identifier et mettre en oeuvre les actions adapt\u00e9es \u00e0 la sauvegarde et \u00e0 la protection du site", critere:"La tranquillit\u00e9, la s\u00e9curit\u00e9 et la salubrit\u00e9 publiques sont assur\u00e9es"}
+        ]
+      },
+      { label:"A1.4 \u00b7 Intervenir en s\u00e9curit\u00e9 routi\u00e8re",
+        criteres:[
+          {name:"c_a14_c1", tache:"A1.4 C1 \u00b7 Identifier les infractions au code de la route", critere:"Les infractions au code de la route sont correctement identifi\u00e9es"},
+          {name:"c_a14_c2", tache:"A1.4 C2 \u00b7 Appliquer les techniques permettant de g\u00e9rer la circulation ou les barrages routiers", critere:"Le risque li\u00e9 au non-respect de la s\u00e9curit\u00e9 routi\u00e8re est contenu"},
+          {name:"c_a14_c3", tache:"A1.4 C3 \u00b7 Assurer la protection des lieux", critere:"Le lieu de l'accident est prot\u00e9g\u00e9"}
+        ]
+      }
+    ]
+  },
+  { id:"f2", label:"Fonction 2 \u2014 La S\u00e9curit\u00e9 Incendie",
+    activites:[
+      { label:"A2.1 \u00b7 Respecter et faire respecter les consignes de s\u00e9curit\u00e9",
+        criteres:[
+          {name:"c_a21_c1", tache:"A2.1 C1 \u00b7 Se rep\u00e9rer dans les lieux", critere:"Les particularit\u00e9s du site sont identifi\u00e9es. Les plans d'interventions sont connus. Les installations techniques sont localis\u00e9es"},
+          {name:"c_a21_c2", tache:"A2.1 C2 \u00b7 V\u00e9rifier l'application des consignes de s\u00e9curit\u00e9", critere:"Les consignes de s\u00e9curit\u00e9 sont respect\u00e9es"}
+        ]
+      },
+      { label:"A2.2 \u00b7 Alerter",
+        criteres:[
+          {name:"c_a22_c1", tache:"A2.2 C1 \u00b7 Interpr\u00e9ter l'alarme", critere:"La nature de l'alarme est correctement interpr\u00e9t\u00e9e"},
+          {name:"c_a22_c2", tache:"A2.2 C2 \u00b7 Effectuer ou faire effectuer la lev\u00e9e de doute", critere:"La lev\u00e9e de doute est effectu\u00e9e"},
+          {name:"c_a22_c3", tache:"A2.2 C3 \u00b7 Alerter", critere:"L'alerte est donn\u00e9e avec pertinence"},
+          {name:"c_a22_c4", tache:"A2.2 C4 \u00b7 S\u00e9curiser le site", critere:"Les mesures de s\u00e9curit\u00e9 sont prises avec efficacit\u00e9"},
+          {name:"c_a22_c5", tache:"A2.2 C5 \u00b7 Guider les services de secours (mesures de s\u00e9curit\u00e9)", critere:"Les mesures de s\u00e9curit\u00e9 sont prises avec efficacit\u00e9"},
+          {name:"c_a22_c6", tache:"A2.2 C6 \u00b7 Guider les services de secours (accueil et orientation)", critere:"Les services de secours sont accueillis, renseign\u00e9s et orient\u00e9s"}
+        ]
+      },
+      { label:"A2.3 \u00b7 \u00c9teindre un feu",
+        criteres:[
+          {name:"c_a23_c1", tache:"A2.3 C1 \u00b7 Intervenir sur un d\u00e9but d'incendie", critere:"Les moyens \u00e0 engager sont identifi\u00e9s conform\u00e9ment aux techniques professionnelles"},
+          {name:"c_a23_c2", tache:"A2.3 C2 \u00b7 Utiliser les moyens d'extinction adapt\u00e9s du site", critere:"Les moyens \u00e0 engager sont identifi\u00e9s conform\u00e9ment aux techniques professionnelles"},
+          {name:"c_a23_c3", tache:"A2.3 C3 \u00b7 R\u00e9aliser des sauvetages", critere:"Le contexte de l'intervention est pris en compte. L'int\u00e9gration dans la cha\u00eene de secours est r\u00e9ussie"},
+          {name:"c_a23_c4", tache:"A2.3 C4 \u00b7 R\u00e9aliser des mises en s\u00e9curit\u00e9", critere:"Les r\u00e8gles relatives \u00e0 sa propre s\u00e9curit\u00e9 sont respect\u00e9es"},
+          {name:"c_a23_c5", tache:"A2.3 C5 \u00b7 Mettre en oeuvre les gestes techniques avec les \u00e9quipements et mat\u00e9riels appropri\u00e9s", critere:"Les gestes sont r\u00e9alis\u00e9s conform\u00e9ment aux techniques professionnelles. Les r\u00e8gles relatives \u00e0 la s\u00e9curit\u00e9 individuelle et collective sont respect\u00e9es"},
+          {name:"c_a23_c6", tache:"A2.3 C6 \u00b7 Maintenir la capacit\u00e9 op\u00e9rationnelle des mat\u00e9riels et \u00e9quipements", critere:"Les v\u00e9hicules, les \u00e9quipements et les mat\u00e9riels sont remis en \u00e9tat et sont op\u00e9rationnels"}
+        ]
+      },
+      { label:"A2.4 \u00b7 R\u00e9diger des \u00e9crits professionnels et rendre compte oralement",
+        criteres:[
+          {name:"c_a24_c3", tache:"A2.4 C3 \u00b7 Rendre compte oralement \u00e0 sa hi\u00e9rarchie", critere:"Les informations recueillies et transmises sont pertinentes et indispensables"}
+        ]
+      }
+    ]
+  },
+  { id:"f3", label:"Fonction 3 \u2014 Le Secours \u00e0 Personne",
+    activites:[
+      { label:"A3.1 \u00b7 Assurer les missions de secours et d'assistance aux victimes, seul ou en \u00e9quipe",
+        criteres:[
+          {name:"c_a31_c1", tache:"A3.1 C1 \u00b7 Assurer la s\u00e9curit\u00e9 du sauveteur, de la victime et des tiers", critere:"La victime est prise en charge efficacement dans des d\u00e9lais raisonnables"},
+          {name:"c_a31_c2", tache:"A3.1 C2 \u00b7 Alerter les services de secours comp\u00e9tents", critere:"La victime est prise en charge efficacement dans des d\u00e9lais raisonnables"},
+          {name:"c_a31_c3", tache:"A3.1 C3 \u00b7 Assister et porter secours aux victimes", critere:"Les r\u00e8gles d'hygi\u00e8ne sont respect\u00e9es. Les protocoles d'intervention sont appliqu\u00e9s. Les automatismes op\u00e9rationnels sont mis en oeuvre. Les risques sont clairement identifi\u00e9s"},
+          {name:"c_a31_c4", tache:"A3.1 C4 \u00b7 Garder la ma\u00eetrise de soi", critere:"Le comportement face \u00e0 l'\u00e9v\u00e9nement est ma\u00eetris\u00e9"},
+          {name:"c_a31_c5", tache:"A3.1 C5 \u00b7 Renseigner les secours organis\u00e9s", critere:"Les services de secours sont accueillis, renseign\u00e9s et orient\u00e9s en rendant compte des actions r\u00e9alis\u00e9es"}
+        ]
+      },
+      { label:"A3.2 \u00b7 Maintenir la capacit\u00e9 op\u00e9rationnelle des mat\u00e9riels",
+        criteres:[
+          {name:"c_a32_c1", tache:"A3.2 C1 \u00b7 Assurer la remise en conformit\u00e9 des mat\u00e9riels", critere:"Les mat\u00e9riels sont remis en \u00e9tat de fonctionnement et r\u00e9approvisionn\u00e9s. Les d\u00e9chets sont tri\u00e9s et \u00e9vacu\u00e9s en respectant les r\u00e8gles"},
+          {name:"c_a32_c2", tache:"A3.2 C2 \u00b7 Respecter les protocoles de nettoyage", critere:"Les protocoles de nettoyage du v\u00e9hicule de secours sont respect\u00e9s. Les r\u00e8gles d'asepsie sont respect\u00e9es"}
+        ]
+      }
+    ]
+  },
+  { id:"f4", label:"Fonction 4 \u2014 La Pr\u00e9vention et la Protection des Personnes, des Biens et de l'Environnement",
+    activites:[
+      { label:"A4.1 \u00b7 Assurer la surveillance des lieux et des acc\u00e8s dans des sites (ERP, IGH, ITGH, industriels, autres)",
+        criteres:[
+          {name:"c_a41_c1", tache:"A4.1 C1 \u00b7 Assurer la surveillance des lieux et des acc\u00e8s", critere:"Les r\u00e9glementations sp\u00e9cifiques sont respect\u00e9es. Les conditions d'acc\u00e8s sont respect\u00e9es. Les informations sont correctement interpr\u00e9t\u00e9es. L'utilisation des SSI et/ou d\u00e9tection d'intrusion est ma\u00eetris\u00e9e"},
+          {name:"c_a41_c2", tache:"A4.1 C2 \u00b7 Analyser les images issues de la vid\u00e9o protection et prendre les mesures adapt\u00e9es", critere:"Les outils de vid\u00e9o protection sont utilis\u00e9s \u00e0 bon escient et dans les r\u00e8gles de d\u00e9ontologie"},
+          {name:"c_a41_c3", tache:"A4.1 C3 \u00b7 Manager une \u00e9quipe", critere:"La transmission des connaissances est correctement effectu\u00e9e. La gestion de l'\u00e9quipe est assur\u00e9e. Le poste de s\u00e9curit\u00e9 est op\u00e9rationnel"},
+          {name:"c_a41_c4", tache:"A4.1 C4 \u00b7 Transmettre des connaissances professionnelles \u00e0 son \u00e9quipe", critere:"Les r\u00e8gles de transmission radio sont connues et ma\u00eetris\u00e9es"},
+          {name:"c_a41_c5", tache:"A4.1 C5 \u00b7 Organiser le fonctionnement d'un poste de s\u00e9curit\u00e9", critere:"Les rondes de surveillance sont accomplies avec rigueur. La lev\u00e9e de doute est effectu\u00e9e"},
+          {name:"c_a41_c6", tache:"A4.1 C6 \u00b7 Rendre compte", critere:"Les situations g\u00e9n\u00e9ratrices de risque font l'objet d'une communication aupr\u00e8s de la hi\u00e9rarchie. Les informations sont correctement restitu\u00e9es"}
+        ]
+      },
+      { label:"A4.2 \u00b7 Prot\u00e9ger l'int\u00e9grit\u00e9 physique des personnes",
+        criteres:[
+          {name:"c_a42_c1", tache:"A4.2 C1 \u00b7 Prendre les mesures pour prot\u00e9ger son int\u00e9grit\u00e9 physique et celle des autres", critere:"Les mesures prises sont adapt\u00e9es. Les actes d\u00e9lictueux sont identifi\u00e9s. Le champ d'intervention est circonscrit. L'intervention est opportune et efficace"},
+          {name:"c_a42_c2", tache:"A4.2 C2 \u00b7 G\u00e9rer son comportement en situation de tension", critere:"Le comportement est adapt\u00e9 aux situations rencontr\u00e9es"}
+        ]
+      },
+      { label:"A4.3 \u00b7 Constater et identifier les atteintes aux biens / \u00e0 l'environnement, les situations \u00e0 risque",
+        criteres:[
+          {name:"c_a43_c1", tache:"A4.3 C1 \u00b7 Alerter les services comp\u00e9tents", critere:"Les autorit\u00e9s comp\u00e9tentes sont inform\u00e9es de mani\u00e8re pr\u00e9cise"},
+          {name:"c_a43_c2", tache:"A4.3 C2 \u00b7 Appliquer les protocoles adapt\u00e9s \u00e0 la situation", critere:"Les plans de pr\u00e9ventions sont connus. Les actions conduites sont conformes aux diff\u00e9rents protocoles"},
+          {name:"c_a43_c3", tache:"A4.3 C3 \u00b7 Mettre en oeuvre les mesures conservatoires", critere:"Les traces et les indices sont pr\u00e9serv\u00e9s"}
+        ]
+      }
+    ]
+  }
+];
+
+var ALL_CRITERIA = [
+  "c_a11_c1","c_a11_c2",
+  "c_a12_c1","c_a12_c2","c_a12_c3","c_a12_c4",
+  "c_a13_c1","c_a13_c2","c_a13_c3","c_a13_c4",
+  "c_a14_c1","c_a14_c2","c_a14_c3",
+  "c_a21_c1","c_a21_c2",
+  "c_a22_c1","c_a22_c2","c_a22_c3","c_a22_c4","c_a22_c5","c_a22_c6",
+  "c_a23_c1","c_a23_c2","c_a23_c3","c_a23_c4","c_a23_c5","c_a23_c6",
+  "c_a24_c3",
+  "c_a31_c1","c_a31_c2","c_a31_c3","c_a31_c4","c_a31_c5",
+  "c_a32_c1","c_a32_c2",
+  "c_a41_c1","c_a41_c2","c_a41_c3","c_a41_c4","c_a41_c5","c_a41_c6",
+  "c_a42_c1","c_a42_c2",
+  "c_a43_c1","c_a43_c2","c_a43_c3"
+];
+
+var CRITERES_PAR_FONCTION = {
+  f1: ["c_a11_c1","c_a11_c2","c_a12_c1","c_a12_c2","c_a12_c3","c_a12_c4","c_a13_c1","c_a13_c2","c_a13_c3","c_a13_c4","c_a14_c1","c_a14_c2","c_a14_c3"],
+  f2: ["c_a21_c1","c_a21_c2","c_a22_c1","c_a22_c2","c_a22_c3","c_a22_c4","c_a22_c5","c_a22_c6","c_a23_c1","c_a23_c2","c_a23_c3","c_a23_c4","c_a23_c5","c_a23_c6","c_a24_c3"],
+  f3: ["c_a31_c1","c_a31_c2","c_a31_c3","c_a31_c4","c_a31_c5","c_a32_c1","c_a32_c2"],
+  f4: ["c_a41_c1","c_a41_c2","c_a41_c3","c_a41_c4","c_a41_c5","c_a41_c6","c_a42_c1","c_a42_c2","c_a43_c1","c_a43_c2","c_a43_c3"]
+};
+
+// ═══════════════════════════════════════════
+// FONCTIONS UTILITAIRES
+// ═══════════════════════════════════════════
+function getVal(name) {
+  var els = document.querySelectorAll('input[name="' + name + '"]:checked');
+  return els.length ? els[0].value : null;
+}
+
+// Calcul note sur 20 : moyenne des points obtenus (seuls les critères évalués comptent)
+// Barème : -- = 4pts, -+ = 8pts, + = 15pts, ++ = 20pts, N/E = non compté
+function calcNoteForList(list) {
+  var total = 0, count = 0;
+  list.forEach(function(n) {
+    var v = getVal(n);
+    if (v !== null && v !== "na" && POINTS[v] !== undefined) {
+      total += POINTS[v];
+      count++;
+    }
+  });
+  // Moyenne des points / 20 (max point = 20 = Expert)
+  return count > 0 ? Math.round((total / count) * 10) / 10 : null;
+}
+
+function getMention(note) {
+  if (note === null) return null;
+  var dark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (note >= 18)   return {label:"Expert",       color: dark ? "#86efac" : "#1a4a22", detail:"Niveau expert atteint sur l'ensemble des crit\u00e8res"};
+  if (note >= 15)   return {label:"Ma\u00eetrise", color: dark ? "#4ade80" : "#2e6e3a", detail:"Bonne ma\u00eetrise des comp\u00e9tences professionnelles"};
+  if (note >= 8)    return {label:"Fonctionnel",   color: dark ? "#fb923c" : "#8a5a20", detail:"Ma\u00eetrise fonctionnelle des comp\u00e9tences"};
+  return              {label:"D\u00e9butant",       color: dark ? "#f87171" : "#8a3020", detail:"Niveau d\u00e9butant \u2014 accompagnement recommand\u00e9"};
+}
+
+function showToast(msg, duration) {
+  if (!duration) duration = 3500;
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(function() { t.style.display = "none"; }, duration);
+}
+
+// ═══════════════════════════════════════════
+// CALCUL NOTES
+// ═══════════════════════════════════════════
+function calcNote() {
+  var noteGlobal = calcNoteForList(ALL_CRITERIA);
+  document.getElementById("noteCalc").textContent = noteGlobal !== null ? noteGlobal.toFixed(1) : "\u2014";
+
+  var count = 0;
+  ALL_CRITERIA.forEach(function(n) {
+    var v = getVal(n);
+    if (v !== null && v !== "na") count++;
+  });
+  document.getElementById("nbEval").textContent = count;
+
+  var mention = getMention(noteGlobal);
+  var mentEl  = document.getElementById("mentionCalc");
+  var mentDet = document.getElementById("mentionDetail");
+  if (mention) {
+    mentEl.textContent = mention.label;
+    mentEl.style.color = mention.color;
+    mentDet.textContent = mention.detail;
+  } else {
+    mentEl.textContent = "\u2014";
+    mentEl.style.color = "var(--text-muted)";
+    mentDet.textContent = "\u00c9valuez les crit\u00e8res pour obtenir la proposition";
+  }
+
+  // Notes automatiques par fonction
+  ["f1","f2","f3","f4"].forEach(function(fid) {
+    var n = calcNoteForList(CRITERES_PAR_FONCTION[fid]);
+    var el = document.getElementById("noteAuto_" + fid);
+    if (el) el.textContent = n !== null ? n.toFixed(1) : "\u2014";
+  });
+
+  // Progression
+  var answered = 0;
+  ALL_CRITERIA.forEach(function(n) { if (getVal(n) !== null) answered++; });
+  var pct = Math.round(answered / ALL_CRITERIA.length * 100);
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressPct").textContent = pct;
+
+  // ── Mise à jour barre sticky ──
+  document.getElementById("stickyBar").style.width = pct + "%";
+  document.getElementById("stickyPct").textContent = pct;
+  document.getElementById("stickyNote").textContent = noteGlobal !== null ? noteGlobal.toFixed(1) : "—";
+  var sm = document.getElementById("stickyMention");
+  if (mention) { sm.textContent = mention.label; sm.style.color = mention.color; }
+  else { sm.textContent = "—"; sm.style.color = "var(--text-muted)"; }
+
+  // ── Mise à jour encart compilation appréciations ──
+  ["f1","f2","f3","f4"].forEach(function(fid) {
+    var ta = document.getElementById("comment_" + fid);
+    var txt = ta ? ta.value.trim() : "";
+    var el = document.getElementById("appText_" + fid);
+    if (el) {
+      el.textContent = txt || "Aucun commentaire saisi.";
+      el.className = "appre-text" + (txt ? "" : " empty");
+    }
+    var badge = document.getElementById("appBadge_" + fid);
+    var autoEl = document.getElementById("noteAuto_" + fid);
+    if (badge && autoEl) badge.textContent = autoEl.textContent + " / 20";
+  });
+}
+
+function updateMentionTuteur() {}
+
+// ═══════════════════════════════════════════
+// COLLECTE DES DONNÉES
+// ═══════════════════════════════════════════
+function collectData() {
+  var valMap = {};
+  ALL_CRITERIA.forEach(function(n) { valMap[n] = getVal(n); });
+  return {
+    eleve:       document.getElementById("nom_eleve").value.trim(),
+    entreprise:  document.getElementById("nom_entreprise").value.trim(),
+    tuteur:      document.getElementById("nom_tuteur").value.trim(),
+    tel:         document.getElementById("tel_tuteur").value.trim(),
+    comment_f1:  document.getElementById("comment_f1").value.trim(),
+    comment_f2:  document.getElementById("comment_f2").value.trim(),
+    comment_f3:  document.getElementById("comment_f3").value.trim(),
+    comment_f4:  document.getElementById("comment_f4").value.trim(),
+    noteAuto_f1: document.getElementById("noteAuto_f1").textContent,
+    noteAuto_f2: document.getElementById("noteAuto_f2").textContent,
+    noteAuto_f3: document.getElementById("noteAuto_f3").textContent,
+    noteAuto_f4: document.getElementById("noteAuto_f4").textContent,
+    noteCalc:    document.getElementById("noteCalc").textContent,
+    noteTuteur:  document.getElementById("noteTuteur").value || "Non renseign\u00e9e",
+    mention:     document.getElementById("mentionCalc").textContent,
+    valMap:      valMap
+  };
+}
+
+// ── Scroll listener sticky bar ──
+window.addEventListener("scroll", function() {
+  var bar = document.getElementById("sticky-bar");
+  if (window.scrollY > 160) { bar.classList.add("visible"); }
+  else { bar.classList.remove("visible"); }
+});
+
+// ── Listener textarea : mettre à jour l'encart à chaque frappe ──
+["f1","f2","f3","f4"].forEach(function(fid) {
+  var ta = document.getElementById("comment_" + fid);
+  if (ta) {
+    ta.addEventListener("input", function() {
+      var txt = ta.value.trim();
+      var el = document.getElementById("appText_" + fid);
+      if (el) {
+        el.textContent = txt || "Aucun commentaire saisi.";
+        el.className = "appre-text" + (txt ? "" : " empty");
+      }
+    });
+  }
+});
+
+function validateForm() {
+  var d = collectData();
+  if (!d.eleve)  { showToast("\u26a0 Veuillez saisir le nom de l'\u00e9l\u00e8ve");  return false; }
+  if (!d.tuteur) { showToast("\u26a0 Veuillez saisir le nom du tuteur"); return false; }
+  return true;
+}
+
+// ═══════════════════════════════════════════
+// GÉNÉRATION DU HTML DU COMPTE RENDU
+// (utilisé par PDF ET par mail)
+// ═══════════════════════════════════════════
+function genererHTMLCompteRendu(d) {
+  var html = "";
+  var date = new Date().toLocaleDateString("fr-FR");
+
+  // ── Styles inline complets ──
+  html += "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'>";
+  html += "<style>";
+  html += "body{font-family:Arial,sans-serif;font-size:10px;color:#111;margin:0;padding:16px;background:#fff;}";
+  html += ".page-header{background:#1a1a1a;color:#fff;padding:10px 14px;margin-bottom:12px;}";
+  html += ".page-header h1{font-size:13px;font-weight:bold;margin:0 0 3px;}";
+  html += ".page-header p{font-size:8px;color:#aac;margin:0;}";
+  html += ".section-hdr{background:#1a1a1a;color:#fff;padding:5px 8px;font-weight:bold;font-size:9px;margin:10px 0 4px;}";
+  html += ".id-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px;margin-bottom:8px;font-size:9px;}";
+  html += ".id-grid span{color:#6e6b66;}";
+  html += ".id-grid strong{color:#111;}";
+  html += ".legend-bar{display:flex;gap:10px;flex-wrap:wrap;background:#f3f1ec;padding:5px 8px;margin-bottom:8px;font-size:8px;border:0.5px solid #ddd;}";
+  html += ".leg-item{display:flex;align-items:center;gap:4px;}";
+  html += ".leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}";
+  html += ".fonc-hdr{background:#1a1a1a;color:#fff;padding:6px 8px;font-weight:bold;font-size:9.5px;margin-top:14px;}";
+  html += ".act-hdr{background:#f3f1ec;color:#6e6b66;padding:4px 8px;font-size:8.5px;font-weight:bold;margin-top:2px;border-left:3px solid #ccc;}";
+  html += "table{width:100%;border-collapse:collapse;margin-top:2px;}";
+  html += "thead tr{background:#f3f1ec;}";
+  html += "thead th{color:#6e6b66;font-size:7px;padding:4px 5px;text-align:left;border:1px solid #ddd;}";
+  html += "thead th.scale-hdr{text-align:center;}";
+  html += "tbody tr:nth-child(even){background:#f7f9ff;}";
+  html += "tbody tr:nth-child(odd){background:#f1f4fc;}";
+  html += "td{padding:4px 5px;vertical-align:top;border:1px solid #dde2f0;font-size:8px;}";
+  html += ".td-tache{width:33%;font-weight:600;color:#1a1a2e;}";
+  html += ".td-critere{width:37%;color:#444;font-style:italic;}";
+  html += ".td-scale{width:30%;}";
+  html += ".scale-cells{display:flex;gap:2px;}";
+  html += ".sc{flex:1;text-align:center;padding:3px 1px;font-size:7px;font-weight:bold;border-radius:2px;color:#ccc;background:#e8eaf5;}";
+  html += ".sc.active{color:#fff;}";
+  html += ".comment-block{background:#f8f6f2;border-left:3px solid #1a1a1a;padding:6px 10px;margin-top:4px;font-size:8.5px;}";
+  html += ".comment-block strong{color:#1a1a1a;display:block;margin-bottom:3px;}";
+  html += ".note-auto-bar{background:#1a1a1a;color:#fff;padding:5px 8px;font-size:9px;font-weight:bold;margin-top:4px;}";
+  html += ".synthese{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px;}";
+  html += ".synth-box{padding:10px;text-align:center;}";
+  html += ".synth-box .label{font-size:7.5px;color:#fff;opacity:.8;margin-bottom:4px;}";
+  html += ".synth-box .val{font-size:16px;font-weight:bold;color:#fff;}";
+  html += ".footer{font-size:7px;color:#999;margin-top:16px;border-top:1px solid #ddd;padding-top:6px;text-align:center;}";
+  html += ".appre-section{margin-top:14px;border:1px solid #c0caee;border-top:3px solid #2d7aff;}";
+  html += ".appre-section-hdr{background:#1a1a1a;color:#fff;padding:6px 10px;font-weight:bold;font-size:9px;}";
+  html += ".appre-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0;}";
+  html += ".appre-cell{padding:10px 12px;border-right:1px solid #c0caee;border-bottom:1px solid #c0caee;font-size:8.5px;}";
+  html += ".appre-cell:nth-child(even){border-right:none;}";
+  html += ".appre-cell:nth-child(3),.appre-cell:nth-child(4){border-bottom:none;}";
+  html += ".appre-cell-lbl{font-weight:bold;color:#1a1a1a;font-size:8px;margin-bottom:4px;display:flex;justify-content:space-between;}";
+  html += ".appre-cell-note{background:#1a1a1a;color:#fff;padding:1px 7px;font-size:8px;}";
+  html += ".appre-cell-txt{color:#222;line-height:1.5;}";
+  html += "</style></head><body>";
+
+  // ── En-tête ──
+  html += "<div class='page-header'>";
+  html += "<h1>COMPTE RENDU D'&Eacute;VALUATION PFMP &mdash; BAC PRO M&Eacute;TIERS DE LA S&Eacute;CURIT&Eacute;</h1>";
+  html += "<p>Lyc&eacute;e Fran&ccedil;ois Arago &middot; Arago S&eacute;curit&eacute; &middot; B.Dol &ndash; Promotion &laquo;&nbsp;Pr&eacute;voir ou Subir&nbsp;&raquo;</p>";
+  html += "</div>";
+
+  // ── Identification ──
+  html += "<div class='section-hdr'>IDENTIFICATION</div>";
+  html += "<div class='id-grid'>";
+  html += "<div><span>\u00c9l\u00e8ve \u00e9valu\u00e9 : </span><strong>" + (d.eleve||"&mdash;") + "</strong></div>";
+  html += "<div><span>Entreprise / Service : </span><strong>" + (d.entreprise||"&mdash;") + "</strong></div>";
+  html += "<div><span>Tuteur \u00e9valuateur : </span><strong>" + (d.tuteur||"&mdash;") + "</strong></div>";
+  html += "<div><span>T\u00e9l\u00e9phone tuteur : </span><strong>" + (d.tel||"&mdash;") + "</strong></div>";
+  html += "</div>";
+
+  // ── Légende ──
+  html += "<div class='legend-bar'>";
+  var legItems = [
+    {label:"- -  D&eacute;butant (4 pts)",   bg:"#8a3020"},
+    {label:"- +  Fonctionnel (8 pts)",         bg:"#8a5a20"},
+    {label:"+  Ma&icirc;trise (15 pts)",        bg:"#2e6e3a"},
+    {label:"++  Expert (20 pts)",               bg:"#1a4a22"},
+    {label:"N/E  Non &Eacute;valu&eacute;",     bg:"#b0ada8"}
+  ];
+  legItems.forEach(function(it) {
+    html += "<div class='leg-item'><div class='leg-dot' style='background:" + it.bg + "'></div><span>" + it.label + "</span></div>";
+  });
+  html += "</div>";
+
+  // ── Tableau par fonction ──
+  var scaleConfig = [
+    {v:"0", label:"- -<br>D\u00e9butant",    bg:"#8a3020"},
+    {v:"1", label:"- +<br>Fonctionnel",       bg:"#8a5a20"},
+    {v:"2", label:"+<br>Ma\u00eetrise",        bg:"#2e6e3a"},
+    {v:"3", label:"++<br>Expert",              bg:"#1a4a22"},
+    {v:"na",label:"N/E<br>Non \u00e9v.",       bg:"#b0ada8"}
+  ];
+
+  STRUCTURE.forEach(function(fonc) {
+    html += "<div class='fonc-hdr'>" + fonc.label.toUpperCase() + "</div>";
+
+    fonc.activites.forEach(function(act) {
+      html += "<div class='act-hdr'>" + act.label + "</div>";
+      html += "<table><thead><tr>";
+      html += "<th class='td-tache'>T\u00c2CHE</th>";
+      html += "<th class='td-critere'>CRIT\u00c8RE D'&Eacute;VALUATION</th>";
+      html += "<th class='scale-hdr td-scale'>&Eacute;VALUATION</th>";
+      html += "</tr></thead><tbody>";
+
+      act.criteres.forEach(function(c) {
+        var val = d.valMap[c.name] || null;
+        html += "<tr>";
+        html += "<td class='td-tache'>" + c.tache + "</td>";
+        html += "<td class='td-critere'>" + c.critere + "</td>";
+        html += "<td class='td-scale'><div class='scale-cells'>";
+        scaleConfig.forEach(function(s) {
+          var isActive = val === s.v;
+          var style = "background:" + (isActive ? s.bg : "#e8eaf5") + ";color:" + (isActive ? "#fff" : "#aaa") + ";";
+          html += "<div class='sc" + (isActive ? " active" : "") + "' style='" + style + "'>" + s.label + "</div>";
+        });
+        html += "</div></td></tr>";
+      });
+      html += "</tbody></table>";
+    });
+
+    // Commentaire + note automatique par fonction
+    var com = d["comment_" + fonc.id] || "(aucun commentaire)";
+    html += "<div class='comment-block'><strong>Commentaire du tuteur :</strong>" + com.replace(/\n/g,"<br>") + "</div>";
+    html += "<div class='note-auto-bar'>Note automatique " + fonc.label.split("\u2014")[0].trim() + " : " + d["noteAuto_"+fonc.id] + " / 20</div>";
+  });
+
+  // ── Encart compilation appréciations ──
+  html += "<div class='appre-section'>";
+  html += "<div class='appre-section-hdr'>COMPILATION DES APPRÉCIATIONS DU TUTEUR</div>";
+  html += "<div class='appre-grid2'>";
+  var appreDefs = [
+    {fid:"f1", label:"Fonction 1 — Sécurité espaces publics/privés"},
+    {fid:"f2", label:"Fonction 2 — Sécurité incendie"},
+    {fid:"f3", label:"Fonction 3 — Secours à personne"},
+    {fid:"f4", label:"Fonction 4 — Prévention &amp; protection"}
+  ];
+  appreDefs.forEach(function(ap) {
+    var com = d["comment_" + ap.fid] || "(aucun commentaire)";
+    var note = d["noteAuto_" + ap.fid] || "—";
+    html += "<div class='appre-cell'>";
+    html += "<div class='appre-cell-lbl'>" + ap.label + "<span class='appre-cell-note'>" + note + " / 20</span></div>";
+    html += "<div class='appre-cell-txt'>" + com.replace(/\n/g,"<br>") + "</div>";
+    html += "</div>";
+  });
+  html += "</div></div>";
+
+    // ── Synthèse finale ──
+  html += "<div class='section-hdr' style='margin-top:16px;'>SYNTH\u00c8SE FINALE DE L'\u00c9VALUATION</div>";
+  html += "<div class='synthese'>";
+  var nt = d.noteTuteur !== "Non renseign\u00e9e" ? d.noteTuteur + " / 20" : "Non renseign\u00e9e";
+  var synth = [
+    {label:"Note propos\u00e9e par le tableau", val:d.noteCalc+" / 20", bg:"#1e5bdc"},
+    {label:"Mention correspondante",            val:d.mention,          bg:"#333333"},
+    {label:"Note attribu\u00e9e par le tuteur", val:nt,                 bg:"#1a1a1a"}
+  ];
+  synth.forEach(function(b) {
+    html += "<div class='synth-box' style='background:" + b.bg + "'>";
+    html += "<div class='label'>" + b.label + "</div>";
+    html += "<div class='val'>" + b.val + "</div>";
+    html += "</div>";
+  });
+  html += "</div>";
+
+  html += "<div class='footer'>Document g\u00e9n\u00e9r\u00e9 le " + date + " &middot; Arago S\u00e9curit\u00e9 &middot; Lyc\u00e9e Fran&ccedil;ois Arago &middot; B.Dol</div>";
+  html += "</body></html>";
+  return html;
+}
+
+// ═══════════════════════════════════════════
+// EXPORT PDF (via window.print sur nouvelle fenêtre)
+// ═══════════════════════════════════════════
+function exportPDF() {
+  if (!validateForm()) return;
+  var d = collectData();
+
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    // Fallback : ouvrir le HTML dans une nouvelle fenêtre pour impression
+    ouvrirRendu(d, true);
+    return;
+  }
+
+  var jsPDF = window.jspdf.jsPDF;
+  var doc = new jsPDF({orientation:"p", unit:"mm", format:"a4"});
+  var W = 210, M = 10;
+  var colT = 62, colC = 68, colS = W - 2*M - colT - colC;
+  var y = 0;
+
+  function pageHeader() {
+    doc.setFillColor(26,26,26);
+    doc.rect(0, 0, W, 16, "F");
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(10.5); doc.setFont("helvetica","bold");
+    doc.text("COMPTE RENDU D'EVALUATION PFMP \u2014 BAC PRO METIERS DE LA SECURITE", M, 8);
+    doc.setFontSize(7); doc.setFont("helvetica","normal");
+    doc.text("Lycee Francois Arago \u00b7 Arago Securite \u00b7 B.Dol \u2013 Promotion << Prevoir ou Subir >>", M, 13.5);
+    doc.setTextColor(0,0,0);
+    return 20;
+  }
+
+  function pdfCheckY(y2, needed) {
+    if (y2 + needed > 282) { doc.addPage(); return pageHeader(); }
+    return y2;
+  }
+
+  function pdfScaleCell(x, y2, h, val, totalW) {
+    var scales = [
+      {short:"- -", long:"Debutant",    v:"0",  col:[138,48,32]},
+      {short:"- +", long:"Fonctionnel", v:"1",  col:[138,90,32]},
+      {short:"+",   long:"Maitrise",    v:"2",  col:[46,110,58]},
+      {short:"++",  long:"Expert",      v:"3",  col:[26,74,34]},
+      {short:"N/E", long:"Non ev.",     v:"na", col:[176,173,168]}
+    ];
+    var cw = totalW / 5;
+    scales.forEach(function(s, i) {
+      var cx = x + i * cw;
+      var active = val === s.v;
+      if (active) { doc.setFillColor(s.col[0], s.col[1], s.col[2]); }
+      else        { doc.setFillColor(243, 241, 236); }
+      doc.rect(cx, y2, cw, h, "F");
+      doc.setDrawColor(200, 205, 220); doc.setLineWidth(0.15);
+      doc.rect(cx, y2, cw, h);
+      doc.setFontSize(5.5);
+      doc.setFont("helvetica", active ? "bold" : "normal");
+      doc.setTextColor(active ? 255 : 155, active ? 255 : 155, active ? 255 : 155);
+      // Ligne 1 : symbole
+      var tw = doc.getTextWidth(s.short);
+      doc.text(s.short, cx + (cw-tw)/2, y2 + h*0.38);
+      // Ligne 2 : label
+      doc.setFontSize(4.5);
+      var lw = doc.getTextWidth(s.long);
+      doc.text(s.long, cx + (cw-lw)/2, y2 + h*0.72);
+    });
+    doc.setTextColor(0,0,0);
+    doc.setDrawColor(0,0,0);
+  }
+
+  y = pageHeader();
+
+  // Identification
+  doc.setFillColor(30,91,220);
+  doc.rect(M, y, W-2*M, 6, "F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8);
+  doc.text("IDENTIFICATION", M+2, y+4.2);
+  y += 7;
+  doc.setTextColor(0,0,0); doc.setFontSize(8);
+  var hw = (W-2*M)/2;
+  [["Eleve evalue :", d.eleve||"\u2014"], ["Tuteur evaluateur :", d.tuteur||"\u2014"]].forEach(function(row,i) {
+    doc.setFont("helvetica","bold");   doc.text(row[0], M, y+i*5+4);
+    doc.setFont("helvetica","normal"); doc.text(row[1], M+34, y+i*5+4);
+  });
+  [["Entreprise / Service :", d.entreprise||"\u2014"], ["Telephone tuteur :", d.tel||"\u2014"]].forEach(function(row,i) {
+    doc.setFont("helvetica","bold");   doc.text(row[0], M+hw, y+i*5+4);
+    doc.setFont("helvetica","normal"); doc.text(row[1], M+hw+38, y+i*5+4);
+  });
+  y += 13;
+
+  // Légende
+  doc.setFillColor(243,241,236);
+  doc.rect(M, y, W-2*M, 8, "F");
+  var legPdf = [
+    {label:"- -  Debutant (4 pts)",   col:[138,48,32]},
+    {label:"- +  Fonctionnel (8 pts)", col:[138,90,32]},
+    {label:"+  Maitrise (15 pts)",     col:[46,110,58]},
+    {label:"++  Expert (20 pts)",      col:[26,74,34]},
+    {label:"N/E  Non Evalue",          col:[176,173,168]}
+  ];
+  var lx = M+3;
+  doc.setFontSize(6.5); doc.setFont("helvetica","bold");
+  legPdf.forEach(function(it) {
+    doc.setFillColor(it.col[0],it.col[1],it.col[2]);
+    doc.rect(lx, y+2.5, 3, 3, "F");
+    doc.setTextColor(40,40,40);
+    doc.text(it.label, lx+4, y+5.5);
+    lx += doc.getTextWidth(it.label) + 7;
+  });
+  doc.setTextColor(0,0,0);
+  y += 11;
+
+  STRUCTURE.forEach(function(fonc) {
+    y = pdfCheckY(y, 12);
+    doc.setFillColor(26,26,26);
+    doc.rect(M, y, W-2*M, 7, "F");
+    doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
+    var fLines = doc.splitTextToSize(fonc.label.toUpperCase(), W-2*M-4);
+    doc.text(fLines, M+2, y+5);
+    y += 7 + (fLines.length-1)*4;
+
+    fonc.activites.forEach(function(act) {
+      y = pdfCheckY(y, 10);
+      doc.setFillColor(232,228,222);
+      doc.rect(M, y, W-2*M, 6, "F");
+      doc.setTextColor(80,77,70); doc.setFont("helvetica","bold"); doc.setFontSize(7);
+      var aLines = doc.splitTextToSize(act.label, W-2*M-4);
+      doc.text(aLines, M+2, y+4.5);
+      y += 6 + (aLines.length-1)*3.5;
+
+      y = pdfCheckY(y, 7);
+      doc.setFillColor(243,241,236);
+      doc.rect(M, y, W-2*M, 6, "F");
+      doc.setTextColor(110,107,102); doc.setFontSize(6.5); doc.setFont("helvetica","bold");
+      doc.text("TACHE", M+1, y+4.2);
+      doc.text("CRITERE D'EVALUATION", M+colT+1, y+4.2);
+      doc.text("EVALUATION (-- / -+ / + / ++ / N/E)", M+colT+colC+1, y+4.2);
+      doc.setTextColor(0,0,0);
+      y += 6;
+
+      act.criteres.forEach(function(c, ci) {
+        var val = d.valMap[c.name] || null;
+        var tLines  = doc.splitTextToSize(c.tache,   colT-2);
+        var crLines = doc.splitTextToSize(c.critere,  colC-2);
+        var rowH = Math.max(tLines.length*3.8, crLines.length*3.8, 11) + 3;
+        y = pdfCheckY(y, rowH+1);
+        doc.setFillColor(ci%2===0 ? 255:248, ci%2===0 ? 255:246, ci%2===0 ? 255:242);
+        doc.rect(M, y, W-2*M, rowH, "F");
+        doc.setFont("helvetica","bold"); doc.setFontSize(6.8); doc.setTextColor(26,26,26);
+        doc.text(tLines, M+1, y+3.8);
+        doc.setTextColor(110,107,102);
+        doc.text(crLines, M+colT+1, y+3.8);
+        pdfScaleCell(M+colT+colC, y+0.8, rowH-1.6, val, colS);
+        doc.setDrawColor(205,210,228); doc.setLineWidth(0.18);
+        doc.rect(M, y, W-2*M, rowH);
+        doc.line(M+colT, y, M+colT, y+rowH);
+        doc.line(M+colT+colC, y, M+colT+colC, y+rowH);
+        y += rowH;
+      });
+    });
+
+    // Commentaire + note auto par fonction
+    var noteAutoF = d["noteAuto_"+fonc.id] || "\u2014";
+    var comText   = d["comment_" +fonc.id] || "Aucun commentaire.";
+    var comLines  = doc.splitTextToSize(comText, W-2*M-8);
+    var blockH    = comLines.length * 3.9 + 22;
+    y = pdfCheckY(y, blockH);
+    doc.setFillColor(248,246,242);
+    doc.rect(M, y, W-2*M, blockH, "F");
+    doc.setDrawColor(26,26,26); doc.setLineWidth(0.6);
+    doc.line(M, y, M, y+blockH);
+    doc.setLineWidth(0.18); doc.setDrawColor(200,198,194);
+    doc.setFont("helvetica","bold"); doc.setFontSize(7.5); doc.setTextColor(26,26,26);
+    doc.text("Commentaire tuteur :", M+3, y+5);
+    doc.setFont("helvetica","normal"); doc.setFontSize(7); doc.setTextColor(30,35,60);
+    doc.text(comLines, M+3, y+10);
+    var noteY = y + 10 + comLines.length*3.9 + 3;
+    doc.setFillColor(26,26,26);
+    doc.rect(M, noteY, W-2*M, 8, "F");
+    doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8);
+    doc.text("Note automatique " + fonc.label.split("\u2014")[0].trim() + " : " + noteAutoF + " / 20", M+4, noteY+5.5);
+    doc.setTextColor(0,0,0);
+    y += blockH + 6;
+  });
+
+  // Synthèse finale
+  y = pdfCheckY(y, 38);
+  doc.setFillColor(26,26,26);
+  doc.rect(M, y, W-2*M, 7, "F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(9);
+  doc.text("SYNTHESE FINALE DE L'EVALUATION", M+2, y+5);
+  y += 9;
+  var bW = (W-2*M-8)/3;
+  var nt = d.noteTuteur !== "Non renseign\u00e9e" ? d.noteTuteur+" / 20" : "Non renseign\u00e9e";
+  [{label:"Note proposee par le tableau",val:d.noteCalc+" / 20",col:[26,26,26]},
+   {label:"Mention correspondante",       val:d.mention,          col:[51,51,51]},
+   {label:"Note attribuee par le tuteur", val:nt,                 col:[26,26,26]}
+  ].forEach(function(b,i) {
+    var bx = M + i*(bW+4);
+    doc.setFillColor(b.col[0],b.col[1],b.col[2]);
+    doc.rect(bx, y, bW, 24, "F");
+    doc.setTextColor(200,200,200); doc.setFontSize(6.5); doc.setFont("helvetica","normal");
+    var ll = doc.splitTextToSize(b.label, bW-4);
+    doc.text(ll, bx+2, y+5);
+    doc.setTextColor(255,255,255); doc.setFontSize(13); doc.setFont("helvetica","bold");
+    var tw = doc.getTextWidth(b.val);
+    doc.text(b.val, bx+(bW-tw)/2, y+19);
+  });
+
+  // ── Encart compilation appréciations (PDF) ──
+  y = pdfCheckY(y, 14);
+  doc.setFillColor(26,26,26);
+  doc.rect(M, y, W-2*M, 7, "F");
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
+  doc.text("COMPILATION DES APPRECIATIONS DU TUTEUR", M+2, y+5);
+  y += 8;
+
+  var appreDefs2 = [
+    {fid:"f1", label:"Fonction 1 — Sécurité espaces publics/privés"},
+    {fid:"f2", label:"Fonction 2 — Sécurité incendie"},
+    {fid:"f3", label:"Fonction 3 — Secours à personne"},
+    {fid:"f4", label:"Fonction 4 — Prévention & protection"}
+  ];
+  var halfW = (W - 2*M - 4) / 2;
+
+  for (var ai = 0; ai < appreDefs2.length; ai++) {
+    var ap = appreDefs2[ai];
+    var comText2 = d["comment_" + ap.fid] || "(aucun commentaire)";
+    var noteF    = d["noteAuto_" + ap.fid] || "—";
+    var comLines2 = doc.splitTextToSize(comText2, halfW - 10);
+    var cellH = comLines2.length * 3.8 + 16;
+    var col   = ai % 2;
+    var row   = Math.floor(ai / 2);
+    if (col === 0) {
+      y = pdfCheckY(y, cellH + 2);
+    }
+    var cx2 = M + col * (halfW + 4);
+    var cy2 = y;
+
+    // Fond cellule
+    doc.setFillColor(col === 0 ? 255 : 248, col === 0 ? 255 : 246, col === 0 ? 255 : 242);
+    doc.rect(cx2, cy2, halfW, cellH, "F");
+    doc.setDrawColor(192, 200, 230); doc.setLineWidth(0.2);
+    doc.rect(cx2, cy2, halfW, cellH);
+
+    // Bandeau label + note
+    doc.setFillColor(26, 26, 26);
+    doc.rect(cx2, cy2, halfW, 7, "F");
+    doc.setTextColor(255, 255, 255); doc.setFont("helvetica","bold"); doc.setFontSize(6.8);
+    var lblLines = doc.splitTextToSize(ap.label, halfW - 30);
+    doc.text(lblLines, cx2+2, cy2+5);
+    // Badge note
+    doc.setFillColor(26,26,26);
+    doc.rect(cx2 + halfW - 22, cy2+1, 21, 5, "F");
+    doc.setTextColor(255,255,255); doc.setFontSize(6.5);
+    var noteTxt = noteF + " / 20";
+    var ntw = doc.getTextWidth(noteTxt);
+    doc.text(noteTxt, cx2 + halfW - 22 + (21-ntw)/2, cy2+4.5);
+
+    // Texte commentaire
+    doc.setFont("helvetica","normal"); doc.setFontSize(7); doc.setTextColor(30,40,70);
+    doc.text(comLines2, cx2+3, cy2+11);
+
+    // Avancer y seulement après la 2ème colonne (ou la dernière)
+    if (col === 1 || ai === appreDefs2.length-1) {
+      y += cellH + 3;
+    }
+  }
+
+  doc.setFontSize(7); doc.setFont("helvetica","italic"); doc.setTextColor(130,130,130);
+  doc.text("Document genere le " + new Date().toLocaleDateString("fr-FR") + " \u00b7 Arago Securite \u00b7 Lycee Francois Arago \u00b7 B.Dol", M, 290);
+
+  var fname = "evaluation_pfmp_" + (d.eleve.replace(/\s+/g,"_") || "eleve") + ".pdf";
+  doc.save(fname);
+  showToast("PDF g\u00e9n\u00e9r\u00e9 avec succ\u00e8s !");
+}
+
+// ═══════════════════════════════════════════
+// ENVOI MAIL — même mise en page que le PDF
+// Ouvre une fenêtre HTML du compte rendu avec
+// bouton "Envoyer par mail" intégré
+// ═══════════════════════════════════════════
+// ── Fonctions modale N/E ──
+function compterNonPositionnes() {
+  var count = 0;
+  ALL_CRITERIA.forEach(function(n) { if (getVal(n) === null) count++; });
+  return count;
+}
+
+function fermerModal() {
+  document.getElementById("modal-ne").classList.remove("open");
+}
+
+// Clic sur fond de la modale = fermer
+document.addEventListener("DOMContentLoaded", function() {
+  document.getElementById("modal-ne").addEventListener("click", function(e) {
+    if (e.target === this) fermerModal();
+  });
+});
+
+function completerNE() {
+  // Cocher N/E sur tous les critères non positionnés
+  ALL_CRITERIA.forEach(function(n) {
+    if (getVal(n) === null) {
+      var radio = document.querySelector('input[name="' + n + '"][value="na"]');
+      if (radio) { radio.checked = true; }
+    }
+  });
+  calcNote();
+  fermerModal();
+  // Petit délai pour laisser calcNote() mettre à jour les données
+  setTimeout(function() { _lancerEnvoi(); }, 80);
+}
+
+function envoyerDirectement() {
+  fermerModal();
+  setTimeout(function() { _lancerEnvoi(); }, 80);
+}
+
+function envoyerMail() {
+  if (!validateForm()) return;
+
+  var manquants = compterNonPositionnes();
+  if (manquants > 0) {
+    document.getElementById("modal-ne-count").textContent = manquants;
+    document.getElementById("modal-ne").classList.add("open");
+    return;
+  }
+  _lancerEnvoi();
+}
+
+function _lancerEnvoi() {
+  var d = collectData();
+
+  // Générer le HTML complet du compte rendu
+  var htmlCR = genererHTMLCompteRendu(d);
+
+  // Injecter un bouton d'envoi mail dans la page générée
+  var subj = encodeURIComponent("Evaluation PFMP - " + (d.eleve||"Eleve") + " - " + (d.entreprise||"Entreprise"));
+
+  // Corps mail texte (résumé) + lien vers la page pour impression
+  var mailBtn = "<div style='text-align:center;margin:20px 0;'>"
+    + "<p style='font-size:10px;color:#555;margin-bottom:8px;'>Cliquez sur le bouton ci-dessous pour ouvrir votre client mail avec ce compte rendu en pi\u00e8ce jointe texte, puis imprimez cette page (Ctrl+P) pour obtenir un PDF.</p>"
+    + "<a href='mailto:benoit.dol@monlycee.net?subject=" + subj + "' "
+    + "style='background:#1e5bdc;color:#fff;padding:10px 24px;text-decoration:none;font-family:Arial;font-size:11px;font-weight:bold;display:inline-block;margin-right:10px;'>ENVOYER PAR MAIL</a>"
+    + "<button onclick='window.print()' style='background:#6b2121;color:#fff;padding:10px 24px;border:none;cursor:pointer;font-family:Arial;font-size:11px;font-weight:bold;'>IMPRIMER / EXPORTER PDF</button>"
+    + "</div>";
+
+  // Insérer le bouton juste avant </body>
+  htmlCR = htmlCR.replace("</body>", mailBtn + "</body>");
+
+  var w = window.open("", "_blank");
+  if (!w) {
+    showToast("Veuillez autoriser les popups pour ce site.");
+    return;
+  }
+  w.document.open();
+  w.document.write(htmlCR);
+  w.document.close();
+  showToast("Compte rendu ouvert dans un nouvel onglet !");
+}
+
+// ═══════════════════════════════════════════
+// TOGGLE MODE SOMBRE / CLAIR
+// ═══════════════════════════════════════════
+(function() {
+  var saved = localStorage.getItem("pfmp-theme");
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var isDark = saved ? saved === "dark" : prefersDark;
+  if (isDark) {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+})();
+
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.getAttribute("data-theme") === "dark";
+  var next = isDark ? "light" : "dark";
+  if (next === "dark") {
+    html.setAttribute("data-theme", "dark");
+  } else {
+    html.removeAttribute("data-theme");
+  }
+  localStorage.setItem("pfmp-theme", next);
+  var btn = document.getElementById("theme-toggle");
+  var lbl = document.getElementById("toggle-label");
+  if (btn) btn.setAttribute("aria-checked", String(!isDark));
+  if (lbl) lbl.textContent = next === "dark" ? "Mode sombre" : "Mode clair";
+  // Recalculate note colors for the new theme
+  calcNote();
+}
+
+// Init label at load
+(function() {
+  var lbl = document.getElementById("toggle-label");
+  if (lbl) {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    lbl.textContent = isDark ? "Mode sombre" : "Mode clair";
+  }
+})();
+
+</script>
+</body>
+</html>
